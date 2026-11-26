@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BGH · Sistema Experto v0.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ── Sidebar ─────────────────── -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6.5" cy="12" r="3.5"/>
+          <rect x="10.5" y="6" width="3" height="12" rx="1.2"/>
+          <path d="M18 6h2v6h-4v6h-2V6h4z"/>
+        </svg>
+      </div>
+      <div class="brand-name">BGH — Ing. AA</div>
+      <div class="brand-sub">Sistema Experto v0.1</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-group-label">Inicio</div>
+      <button class="nav-item active" data-page="home" onclick="switchPage('home', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+        Inicio
+      </button>
+      <div class="nav-group-label">Modelo activo</div>
+      <button class="nav-item" data-page="ficha" onclick="openActiveDashboard()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Resumen
+      </button>
+      <button class="nav-item" data-page="specs" onclick="openActivePage('specs')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Especificaciones
+      </button>
+      <button class="nav-item" data-page="pallets" onclick="openActivePage('pallets')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><line x1="12" y1="11" x2="12" y2="15"/><line x1="10" y1="13" x2="14" y2="13"/></svg>
+        Palletización
+      </button>
+      <button class="nav-item" data-page="personal" onclick="openActivePage('personal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Dotación
+      </button>
+      <button class="nav-item" data-page="layouts" onclick="openActivePage('layouts')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16"/><path d="M3 10h18"/><path d="M13 10v10"/></svg>
+        Layouts
+      </button>
+      <button class="nav-item" data-page="tiempos" onclick="openActivePage('tiempos')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Tiempos
+      </button>
+      <button class="nav-item" data-page="changes" onclick="openActivePage('changes')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        Cambios de Ingeniería
+      </button>
+      <div class="nav-group-label">Herramientas</div>
+      <button class="nav-item" data-page="compare" onclick="openComparator()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h14l-3-3"/><path d="m21 7-3 3"/><path d="M17 17H3l3 3"/><path d="m3 17 3-3"/></svg>
+        Comparar modelos
+      </button>
+      <button class="nav-item" data-page="instructions" onclick="openWorkInstructions(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        Instrucciones de Trabajo
+      </button>
+      <div class="nav-group-label">Administración</div>
+      <button class="nav-item" data-page="admin" onclick="switchPage('admin', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 1 0 21 12"/><path d="M12 12l9-9"/></svg>
+        Datos y calidad
+      </button>
+    </div>
+    <div class="sidebar-footer">Cristian Vera - Ingeniería AA</div>
+  </nav>
+
+  <!-- ── Main ───────────────────── -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">Inicio</div>
+      <div class="topbar-right">
+        <div id="active-model-indicator" class="status-pill" title="Modelo activo">
+          <span class="dot"></span><span id="active-model-text">Sin modelo activo</span>
+          <button class="btn btn-sm hidden" id="change-model-btn" onclick="changeActiveModel()">Cambiar</button>
+        </div>
+        <div class="api-input-wrap">
+          <span class="api-label">API URL</span>
+          <input class="api-input" id="baseUrl" value="http://127.0.0.1:8000" />
+        </div>
+        <span id="global-status" class="status-pill"><span class="dot"></span>Desconectado</span>
+      </div>
+    </div>
+
+    <!-- ══ PAGE: Inicio ══ -->
+    <div class="page active" id="page-home">
+      <div style="padding:28px">
+        <div class="page-title">Centro de ingeniería de producto</div>
+        <div class="page-sub">Seleccioná un modelo para consultar su información técnica y de proceso.</div>
+        <div class="home-grid">
+          <div class="card">
+            <div class="card-title">Seleccionar modelo</div>
+            <div class="grid-3 gap-12">
+              <div class="field"><label for="h-cap">Capacidad</label><select id="h-cap" onchange="onCapChange('h')"></select></div>
+              <div class="field"><label for="h-prov">Proveedor</label><select id="h-prov" onchange="onProvChange('h')"></select></div>
+              <div class="field"><label for="h-mod">Modelo</label><select id="h-mod" onchange="onModelChange('h')"></select></div>
+            </div>
+            <div class="field mt-16">
+              <label for="quick-model-search">Acceso rápido por modelo, SKU o PNB</label>
+              <div class="flex gap-8">
+                <input id="quick-model-search" type="text" list="quick-model-options" placeholder="Ej: PNB045740 o BSIC37WCNX" style="flex:1" aria-label="Buscar modelo, SKU o PNB">
+                <datalist id="quick-model-options"></datalist>
+                <button class="btn" onclick="selectQuickModel()">Seleccionar</button>
+              </div>
+            </div>
+            <div class="mt-16 flex gap-8 flex-wrap">
+              <button class="btn btn-primary" onclick="openActiveDashboard()">Abrir modelo</button>
+              <button class="btn" onclick="openActivePage('pallets')">Calcular pallets</button>
+              <button class="btn" onclick="switchPage('admin', document.querySelector('[data-page=admin]'))">Administración</button>
+            </div>
+            <div id="home-selection-message" class="mt-12" aria-live="polite"></div>
+          </div>
+          <div class="card active-summary" id="home-active-model"><div class="empty-state">No hay un modelo activo.</div></div>
+        </div>
+        <div class="card mt-16">
+          <div class="card-title">Estado general de la información</div>
+          <div class="grid-auto" id="home-system-metrics"><span class="text-muted">Cargando indicadores…</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PAGE: Palletización ══ -->
+    <div class="page" id="page-pallets">
+      <div style="padding: 28px">
+        <div class="page-title">Calcular palletización</div>
+        <div class="page-sub">Consultá la configuración de pallet y calculá la cantidad necesaria.</div>
+
+        <div class="card mb-12">
+          <div class="grid-4 gap-12">
+            <div class="field">
+              <label>Capacidad</label>
+              <select id="p-cap" onchange="onCapChange('p')"></select>
+            </div>
+            <div class="field">
+              <label>Proveedor</label>
+              <select id="p-prov" onchange="onProvChange('p')"></select>
+            </div>
+            <div class="field">
+              <label>Modelo</label>
+              <select id="p-mod" onchange="onModelChange('p')"></select>
+            </div>
+            <div class="field">
+              <label>Cantidad de unidades</label>
+              <input type="number" id="p-cant" min="1" placeholder="Ej: 130" />
+            </div>
+          </div>
+          <div class="flex gap-8 mt-16 flex-wrap">
+            <button class="btn btn-primary" onclick="showPallet()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Ver configuración
+            </button>
+            <button class="btn btn-primary" onclick="calcPallets()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+              Calcular pallets
+            </button>
+            <button class="btn" onclick="reloadKB()">Recargar KB</button>
+            <span class="text-hint" style="margin-left:4px">Atajos: <kbd style="background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-size:11px">I</kbd> info · <kbd style="background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-size:11px">C</kbd> calcular</span>
+          </div>
+        </div>
+
+        <div id="pallet-result"></div>
+      </div>
+    </div>
+
+    <!-- ══ PAGE: Ficha del equipo ══ -->
+    <div class="page" id="page-ficha">
+      <div style="padding: 28px">
+        <div class="page-title">Ficha del equipo</div>
+        <div class="page-sub">Datos técnicos, de producción y embalaje del modelo seleccionado.</div>
+
+        <div class="card mb-12">
+          <div class="grid-3 gap-12">
+            <div class="field">
+              <label>Capacidad</label>
+              <select id="f-cap" onchange="onCapChange('f')"></select>
+            </div>
+            <div class="field">
+              <label>Proveedor</label>
+              <select id="f-prov" onchange="onProvChange('f')"></select>
+            </div>
+            <div class="field">
+              <label>Modelo</label>
+              <select id="f-mod" onchange="onModelChange('f')"></select>
+            </div>
+          </div>
+          <div class="mt-16">
+            <button class="btn btn-primary" onclick="showFicha()">Ver ficha completa</button>
+          </div>
+        </div>
+
+        <div id="ficha-result"></div>
+      </div>
+    </div>
+
+    <!-- ══ PAGE: Personal de línea ══ -->
+    <div class="page" id="page-personal">
+      <div style="padding: 28px">
+        <div class="page-title">Personal de línea de producción</div>
+        <div class="page-sub">Definí y editá la dotación requerida por sector para cada modelo.</div>
+
+        <div class="card mb-12">
+          <div class="grid-3 gap-12">
+            <div class="field">
+              <label>Capacidad</label>
+              <select id="per-cap" onchange="onCapChange('per')"></select>
+            </div>
+            <div class="field">
+              <label>Proveedor</label>
+              <select id="per-prov" onchange="onProvChange('per')"></select>
+            </div>
+            <div class="field">
+              <label>Modelo</label>
+              <select id="per-mod" onchange="onModelChange('per')"></select>
+            </div>
+          </div>
+          <div class="mt-16">
+            <button class="btn btn-primary" onclick="loadPersonal()">Cargar personal</button>
+          </div>
+        </div>
+
+        <div id="personal-result"></div>
+      </div>
+    </div>
+
+    <!-- ══ PAGE: Especificaciones ══ -->
+    <div class="page" id="page-specs">
+      <div style="padding: 28px">
+        <div class="page-title">Especificaciones técnicas</div>
+        <div class="page-sub">Datos por línea de producción (L01 / L03): BTUs, SEER, dimensiones y más.</div>
+
+        <div class="card mb-12">
+          <div class="grid-4 gap-12">
+            <div class="field">
+              <label>Capacidad</label>
+              <select id="s-cap" onchange="onCapChange('s')"></select>
+            </div>
+            <div class="field">
+              <label>Proveedor</label>
+              <select id="s-prov" onchange="onProvChange('s')"></select>
+            </div>
+            <div class="field">
+              <label>Modelo</label>
+              <select id="s-mod" onchange="onModelChange('s')"></select>
+            </div>
+            <div class="field">
+              <label>Línea</label>
+              <select id="s-lin"></select>
+            </div>
+          </div>
+          <div class="mt-16">
+            <button class="btn btn-primary" onclick="showSpecs()">Ver especificaciones</button>
+            <button class="btn" style="margin-left:8px" onclick="reloadSpecs()">Recargar specs</button>
+          </div>
+        </div>
+
+        <div id="specs-result"></div>
+      </div>
+    </div>
+
+    <!-- ══ PAGE: Cambios de Ingeniería ══ -->
+    <div class="page" id="page-changes">
+      <div style="padding:28px">
+        <div class="flex justify-between flex-wrap gap-8">
+          <div><div class="page-title">Cambios de Ingeniería</div><div class="page-sub" id="changes-model-heading">Historial técnico asociado al modelo activo.</div></div>
+          <button class="btn btn-primary hidden" id="new-change-btn" onclick="openChangeForm()">+ Registrar cambio</button>
+        </div>
+        <div class="card mb-12">
+          <div class="grid-3 gap-12">
+            <div class="field"><label for="changes-status-filter">Estado</label><select id="changes-status-filter" onchange="loadEngineeringChanges()"><option value="">Todos</option></select></div>
+            <div class="field"><label for="changes-type-filter">Categoría</label><select id="changes-type-filter" onchange="loadEngineeringChanges()"><option value="">Todas</option></select></div>
+            <div class="field"><label for="changes-reminder-filter">Recordatorio</label><select id="changes-reminder-filter" onchange="loadEngineeringChanges()"><option value="">Todos</option><option value="true">Sí</option><option value="false">No</option></select></div>
+          </div>
+        </div>
+        <div id="changes-message" aria-live="polite"></div>
+        <div class="history-layout">
+          <div class="card history-table-card">
+            <div class="table-scroll"><table class="technical-table history-table"><thead><tr><th>ID</th><th>Estado</th><th>Categoría</th><th>Cambio</th><th>Sector / proceso</th><th>Fecha</th><th>Recordatorio</th></tr></thead><tbody id="changes-table-body"></tbody></table></div>
+          </div>
+          <div class="card" id="change-detail"><div class="empty-state"><strong>Seleccioná un cambio</strong><span>El detalle técnico se mostrará aquí.</span></div></div>
+        </div>
+        <div class="card hidden mt-12" id="change-form-card">
+          <div class="flex justify-between"><div><div class="card-title" id="change-form-title">Registrar cambio</div><div class="text-hint" id="change-form-model"></div></div><span class="badge badge-warn">MODO EDICIÓN</span></div>
+          <form id="change-form" onsubmit="saveEngineeringChange(event)">
+            <div class="grid-3 gap-12 mt-16">
+              <div class="field"><label for="change-type">Categoría *</label><select id="change-type" required onchange="toggleMaterialFields()"></select></div>
+              <div class="field"><label for="change-title">Título *</label><input id="change-title" maxlength="180" required></div>
+              <div class="field"><label for="change-sector">Sector / proceso</label><input id="change-sector" maxlength="120"></div>
+            </div>
+            <div class="field mt-12"><label for="change-description">Descripción *</label><textarea id="change-description" maxlength="4000" rows="4" required></textarea></div>
+            <div class="grid-2 gap-12 mt-12" id="change-material-fields">
+              <div class="field"><label for="change-old-code">Material anterior</label><input id="change-old-code" maxlength="120"><span class="text-hint">Ejemplo de referencia: tornillo 273</span></div>
+              <div class="field"><label for="change-new-code">Material nuevo</label><input id="change-new-code" maxlength="120"><span class="text-hint">Ejemplo de referencia: tornillo 263</span></div>
+            </div>
+            <div class="grid-3 gap-12 mt-12">
+              <div class="field"><label for="change-reason">Motivo</label><textarea id="change-reason" maxlength="2000" rows="3"></textarea></div>
+              <div class="field"><label for="change-created-by">Responsable</label><input id="change-created-by" maxlength="120"></div>
+              <div class="field"><label for="change-status">Estado *</label><select id="change-status" required></select></div>
+            </div>
+            <div class="field mt-12"><label for="change-notes">Observaciones</label><textarea id="change-notes" maxlength="2000" rows="3"></textarea></div>
+            <label class="filter-check mt-12"><input type="checkbox" id="change-reminder"> Recordar en próxima producción</label>
+            <div class="flex gap-8 mt-16"><button class="btn btn-primary" type="submit">Guardar cambio</button><button class="btn" type="button" onclick="closeChangeForm()">Cancelar</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PAGE: Admin ══ -->
+    <div class="page" id="page-admin">
+      <div style="padding: 28px">
+        <div class="page-title">Administración</div>
+        <div class="page-sub">Edición de CSVs y acceso con API Key. Solo personal autorizado.</div>
+
+        <div class="card mb-12">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Autenticación
+          </div>
+          <div class="grid-2 gap-12">
+            <div class="field">
+              <label>API Key de administrador</label>
+              <input type="password" id="adminKey" placeholder="Ingresá tu clave de acceso" />
+            </div>
+            <div class="flex gap-8" style="align-items: flex-end">
+              <button class="btn btn-primary" onclick="adminLogin()">Ingresar</button>
+              <button class="btn btn-danger" onclick="adminLogout()">Cerrar sesión</button>
+              <span id="admin-status" class="status-pill"><span class="dot"></span>Desconectado</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-panel" class="hidden">
+          <div class="card mb-12">
+            <div class="flex justify-between gap-8">
+              <div class="card-title">Calidad de datos</div>
+              <button class="btn btn-sm" onclick="loadIntegrityPanel()">Actualizar</button>
+            </div>
+            <div id="integrity-panel" aria-live="polite"><span class="text-muted">Ingresá para consultar la integridad del catálogo.</span></div>
+          </div>
+          <div class="tab-bar">
+            <button class="tab-btn active" id="tab-pallet-csv" onclick="switchAdminTab('pallet')">Palletización</button>
+            <button class="tab-btn" id="tab-specs-csv" onclick="switchAdminTab('specs')">Especificaciones</button>
+            <button class="tab-btn" id="tab-models" onclick="switchAdminTab('models')">Modelos</button>
+          </div>
+
+          <!-- ── Palletización ── -->
+          <div id="admin-panel-pallet">
+            <div class="card" style="padding:0;overflow:hidden">
+              <div class="flex justify-between flex-wrap gap-8" style="padding:16px 20px;border-bottom:1px solid var(--border)">
+                <div>
+                  <div class="fw-600" style="font-size:14px">palletizacion.csv</div>
+                  <div class="text-hint mt-4">Editá las celdas directamente. Los cambios se guardan al presionar "Guardar en servidor".</div>
+                </div>
+                <div class="flex gap-8 flex-wrap">
+                  <button class="btn btn-primary btn-sm" onclick="loadCsvGrid()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.18-4.5"/></svg>
+                    Cargar del servidor
+                  </button>
+                  <button class="btn btn-ok btn-sm" onclick="saveCsvGrid()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    Guardar en servidor
+                  </button>
+                  <button class="btn btn-sm" onclick="addPalletRow()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Nueva fila
+                  </button>
+                  <button class="btn btn-sm" onclick="document.getElementById('fileCsvGrid').click()">Importar .csv</button>
+                  <button class="btn btn-sm" onclick="exportCsvGrid('palletizacion.csv','pallet')">Exportar .csv</button>
+                  <input type="file" id="fileCsvGrid" accept=".csv" class="hidden" onchange="importCsvGrid('fileCsvGrid','pallet')" />
+                </div>
+              </div>
+              <div style="overflow-x:auto;overflow-y:auto;max-height:520px">
+                <table id="grid-pallet" class="admin-grid">
+                  <thead></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div id="pallet-grid-empty" style="padding:40px;text-align:center;color:var(--muted);font-size:13px">
+                Presioná "Cargar del servidor" para ver y editar los datos.
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Especificaciones ── -->
+          <div id="admin-panel-specs" class="hidden">
+            <div class="card" style="padding:0;overflow:hidden">
+              <div class="flex justify-between flex-wrap gap-8" style="padding:16px 20px;border-bottom:1px solid var(--border)">
+                <div>
+                  <div class="fw-600" style="font-size:14px">especificaciones.csv</div>
+                  <div class="text-hint mt-4">Editá las celdas directamente. Los cambios se guardan al presionar "Guardar en servidor".</div>
+                </div>
+                <div class="flex gap-8 flex-wrap">
+                  <button class="btn btn-primary btn-sm" onclick="loadSpecsGrid()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.18-4.5"/></svg>
+                    Cargar del servidor
+                  </button>
+                  <button class="btn btn-ok btn-sm" onclick="saveSpecsGrid()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    Guardar en servidor
+                  </button>
+                  <button class="btn btn-sm" onclick="addSpecsRow()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Nueva fila
+                  </button>
+                  <button class="btn btn-sm" onclick="document.getElementById('fileSpecsGrid').click()">Importar .csv</button>
+                  <button class="btn btn-sm" onclick="exportCsvGrid('especificaciones.csv','specs')">Exportar .csv</button>
+                  <input type="file" id="fileSpecsGrid" accept=".csv" class="hidden" onchange="importCsvGrid('fileSpecsGrid','specs')" />
+                </div>
+              </div>
+              <div style="overflow-x:auto;overflow-y:auto;max-height:520px">
+                <table id="grid-specs" class="admin-grid">
+                  <thead></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div id="specs-grid-empty" style="padding:40px;text-align:center;color:var(--muted);font-size:13px">
+                Presioná "Cargar del servidor" para ver y editar los datos.
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Alta explícita de modelos ── -->
+          <div id="admin-panel-models" class="hidden">
+            <div class="card mb-12">
+              <div class="flex justify-between flex-wrap gap-8">
+                <div><div class="card-title">Modelos maestros</div><div class="text-hint">El alta crea únicamente la identidad estable. La palletización industrial se completa después en su pestaña, sin valores inventados.</div></div>
+                <button class="btn btn-primary" onclick="toggleNewModelForm(true)">+ Agregar modelo</button>
+              </div>
+              <div id="new-model-form" class="hidden mt-16">
+                <input type="hidden" id="edit-model-id">
+                <div class="fw-600 mb-12" id="model-form-title">Alta de nuevo modelo</div>
+                <div class="grid-3 gap-12">
+                  <div class="field"><label>Capacidad *</label><input id="new-model-capacity" placeholder="Ej: 9K"></div>
+                  <div class="field"><label>Proveedor *</label><input id="new-model-provider" placeholder="Ej: Midea"></div>
+                  <div class="field"><label>Modelo *</label><input id="new-model-name" placeholder="Ej: INV"></div>
+                  <div class="field"><label>SKU BGH</label><input id="new-model-sku"></div>
+                  <div class="field"><label>PNB</label><input id="new-model-pnb"></div>
+                </div>
+                <div class="flex gap-8 mt-12"><button class="btn btn-ok" id="create-model-btn" onclick="saveAdminModel()">Crear modelo</button><button class="btn" onclick="toggleNewModelForm(false)">Cancelar</button></div>
+              </div>
+              <div id="model-admin-message" class="mt-12" aria-live="polite"></div>
+            </div>
+            <div class="card" style="padding:0;overflow:hidden"><div class="table-wrap"><table><thead><tr><th>model_id</th><th>Capacidad</th><th>Proveedor</th><th>Modelo</th><th>SKU BGH</th><th>PNB</th><th>Palletización</th><th></th></tr></thead><tbody id="model-admin-list"></tbody></table></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PAGE: Layouts ══ -->
+    <div class="page" id="page-layouts">
+      <div style="padding:28px">
+        <div class="page-title">Layouts por modelo</div>
+        <div class="page-sub">Seleccioná el modelo para abrir el layout cargado en la nube compartida.</div>
+
+        <div class="card mb-12">
+          <div class="grid-3 gap-12">
+            <div class="field">
+              <label>Capacidad</label>
+              <select id="l-cap" onchange="onCapChange('l')"></select>
+            </div>
+            <div class="field">
+              <label>Proveedor</label>
+              <select id="l-prov" onchange="onProvChange('l')"></select>
+            </div>
+            <div class="field">
+              <label>Modelo</label>
+              <select id="l-mod" onchange="onModelChange('l')"></select>
+            </div>
+          </div>
+          <div class="mt-16 flex gap-8 flex-wrap">
+            <button class="btn btn-primary" onclick="showLayout()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+              Ver / editar layout
+            </button>
+            <button class="btn" onclick="renderLayoutEditorEmpty()">Agregar link</button>
+            <button class="btn" onclick="reloadLayouts()">Recargar layouts</button>
+          </div>
+        </div>
+
+        <div id="layout-result"></div>
+      </div>
+    </div>
+
+    <!-- ══ PAGE: Tiempos por puesto ══ -->
+    <div class="page" id="page-tiempos">
+      <div style="padding:28px">
+        <div class="page-title">Tiempos por puesto</div>
+        <div class="page-sub">Cargá los segundos por puesto y visualizá el balance del tramo con límite de ciclo.</div>
+
+        <div class="card mb-12">
+          <div class="grid-4 gap-12">
+            <div class="field">
+              <label>Capacidad</label>
+              <select id="t-cap" onchange="onCapChange('t')"></select>
+            </div>
+            <div class="field">
+              <label>Proveedor</label>
+              <select id="t-prov" onchange="onProvChange('t')"></select>
+            </div>
+            <div class="field">
+              <label>Modelo</label>
+              <select id="t-mod" onchange="onModelChange('t')"></select>
+            </div>
+            <div class="field">
+              <label>Límite segundos</label>
+              <input type="number" id="t-limite" value="18" min="1" step="0.1" />
+            </div>
+          </div>
+
+          <div class="grid-2 gap-12 mt-16">
+            <div class="field">
+              <label>Nombre del tramo / gráfico</label>
+              <input type="text" id="t-titulo" value="Distribución de tiempos por puesto" />
+            </div>
+            <div class="field">
+              <label>Tiempos separados por coma</label>
+              <input type="text" id="t-tiempos" placeholder="Ej: 17.9, 17.05, 13.66, 18.2" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Cantidad de ciclos medidos</label>
+            <input type="number" id="t-ciclos" value="3" min="1" max="20">
+          </div>
+
+          <button class="btn" disabled title="Función en desarrollo">
+            Generar tabla de carga · Función en desarrollo
+          </button>
+
+          <div class="mt-16 flex gap-8 flex-wrap">
+            <button class="btn btn-primary" onclick="generarGraficoTiempos()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Generar gráfico
+            </button>
+            <button class="btn btn-ok" onclick="saveTiempos()">Guardar tiempos</button>
+            <button class="btn" onclick="loadTiempos()">Cargar guardados</button>
+            <button class="btn btn-danger" onclick="deleteTiempos()">Eliminar tiempos</button>
+            <button class="btn" onclick="reloadTiempos()">Recargar tiempos</button>
+          </div>
+        </div>
+
+        <div id="tiempos-alert"></div>
+
+        <div class="grid-4 gap-8" style="margin-bottom:14px" id="tiempos-metrics"></div>
+
+        <div class="card mb-12 hidden" id="tiempos-table-card">
+          <div class="card-title">Detalle por puesto</div>
+          <div class="table-scroll"><table class="technical-table"><thead><tr><th>Puesto</th><th>Tiempo</th><th>% del ciclo</th><th>Estado</th></tr></thead><tbody id="tiempos-table-body"></tbody></table></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Gráfico de balance</div>
+          <canvas id="grafico-tiempos" height="120"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PAGE: Instrucciones de Trabajo ══ -->
+    <div class="page" id="page-instructions">
+      <div style="padding:28px">
+        <div class="flex justify-between flex-wrap gap-8">
+          <div><div class="page-title">Instrucciones de Trabajo</div><div class="page-sub">Gestión estructurada, revisiones y vista previa antes de exportar.</div></div>
+          <div class="flex gap-8"><button class="btn btn-primary" onclick="newWorkInstruction()">+ Nueva IT</button><button class="btn" onclick="showInstructionLibrary()">Biblioteca</button></div>
+        </div>
+        <div id="wi-message" class="mt-12" aria-live="polite"></div>
+        <section id="wi-library" class="card mt-12">
+          <div class="card-title">Biblioteca</div>
+          <div class="grid-3 gap-12 wi-filters">
+            <div class="field"><label>Buscar código o título</label><input id="wi-search" oninput="renderInstructionLibrary()"></div>
+            <div class="field"><label>Modelo</label><select id="wi-model-filter" onchange="renderInstructionLibrary()"></select></div>
+            <div class="field"><label>Proceso</label><input id="wi-process-filter" oninput="renderInstructionLibrary()"></div>
+            <div class="field"><label>Capacidad</label><select id="wi-cap-filter" onchange="renderInstructionLibrary()"></select></div>
+            <div class="field"><label>Proveedor</label><select id="wi-provider-filter" onchange="renderInstructionLibrary()"></select></div>
+            <div class="field"><label>Estado</label><select id="wi-status-filter" onchange="renderInstructionLibrary()"><option value="">Todos</option><option>draft</option><option>active</option><option>obsolete</option></select></div>
+          </div>
+          <div class="table-wrap mt-12"><table><thead><tr><th>Código IT</th><th>Modelo</th><th>Proceso</th><th>Revisión vigente</th><th>Estado</th><th>Última actualización</th></tr></thead><tbody id="wi-library-body"></tbody></table></div>
+        </section>
+        <section id="wi-editor" class="hidden mt-12">
+          <div class="card flex justify-between flex-wrap gap-8"><div><div class="card-title" id="wi-editor-title">Nueva IT</div><span class="badge" id="wi-mode">MODO EDICIÓN</span></div><div class="flex gap-8"><button class="btn hidden" id="wi-edit-btn" onclick="enableInstructionEdit()">Editar IT</button><button class="btn btn-primary" id="wi-save-btn" onclick="saveWorkInstruction()">Guardar</button><button class="btn" onclick="showInstructionLibrary()">Cerrar</button></div></div>
+          <div class="wi-tabs mt-12"><a href="#wi-info">Información</a><a href="#wi-steps">Procedimientos</a><a href="#wi-materials">Materiales</a><a href="#wi-tools">Herramientas</a><a href="#wi-epp">Seguridad / EPP</a><a href="#wi-revision">Revisión</a><a href="#wi-preview">Vista previa</a></div>
+          <div class="card mt-12" id="wi-info"><div class="card-title">Información</div><div class="grid-3 gap-12">
+            <div class="field"><label>Modelo</label><select id="wi-model"></select></div><div class="field"><label>Código IT</label><input id="wi-code"></div><div class="field"><label>Fecha</label><input type="date" id="wi-date"></div>
+            <div class="field"><label>Área</label><input id="wi-area"></div><div class="field"><label>Proceso</label><input id="wi-process"></div><div class="field"><label>Título / contenido</label><input id="wi-title"></div>
+            <div class="field"><label>Realizó</label><input id="wi-prepared"></div><div class="field"><label>Revisó</label><input id="wi-reviewed"></div><div class="field"><label>Aprobó (opcional)</label><input id="wi-approved"></div>
+            <div class="field"><label>Distribución</label><input id="wi-distribution"></div><div class="field"><label>Revisión</label><input id="wi-revision-code" value="R0"></div><div class="field"><label>Procedimientos iniciales</label><select id="wi-initial-count" onchange="setInitialWorkStepCount(this.value)"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+          </div></div>
+          <div class="card mt-12" id="wi-steps"><div class="flex justify-between"><div class="card-title">Procedimientos</div><button class="btn" onclick="addWorkStep()">+ Agregar procedimiento</button></div><div class="wi-writing-help"><b>Acciones rápidas</b><div id="wi-action-chips"></div><select id="wi-phrase-template" onchange="insertPhraseTemplate(this.value);this.value=''"><option value="">Plantillas de frase…</option><option value="Tomar [cantidad] [elemento] y fijar [pieza] mediante [cantidad] tornillos.">Fijación</option><option value="Tomar [cable/conector], rutear según imagen y conectar en [posición].">Conexión</option><option value="Posicionar [pieza] en [ubicación] y asegurar su correcta fijación.">Montaje</option><option value="Verificar correcta posición y fijación de [elemento].">Verificación</option></select></div><div id="wi-step-list"></div></div>
+          <div class="card mt-12" id="wi-materials"><div class="flex justify-between"><div class="card-title">Materiales</div><button class="btn" onclick="addWorkMaterial()">+ Agregar material</button></div><div id="wi-material-list"></div></div>
+          <div class="card mt-12" id="wi-tools"><div class="flex justify-between"><div class="card-title">Herramientas</div><button class="btn" onclick="addWorkTool()">+ Agregar herramienta</button></div><div id="wi-tool-list"></div></div>
+          <div class="card mt-12" id="wi-epp"><div class="card-title">Seguridad / EPP</div><div id="wi-epp-list" class="wi-epp-grid"></div></div>
+          <div class="card mt-12" id="wi-revision"><div class="card-title">Revisión</div><div id="wi-revision-history"></div><div class="flex gap-8 mt-12"><input id="wi-new-revision" placeholder="Ej: R1"><button class="btn" id="wi-new-revision-btn" onclick="createWorkRevision()">Crear nueva revisión</button><button class="btn btn-ok" id="wi-activate-revision-btn" onclick="activateWorkRevision()">Activar revisión actual</button></div></div>
+          <div class="card mt-12" id="wi-preview"><div class="flex justify-between"><div class="card-title">Vista previa</div><button class="btn" onclick="renderWorkPreview()">Actualizar vista previa</button></div><div id="wi-preview-content"></div><button class="btn mt-12" id="wi-export-btn" onclick="exportWorkInstruction()">Exportar Excel</button></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ══ PAGE: Comparador ══ -->
+    <div class="page" id="page-compare">
+      <div style="padding:28px">
+        <div class="page-title">Comparación técnica de modelos</div>
+        <div class="page-sub">Compará recursos, proceso y producto usando las fichas consolidadas del catálogo maestro.</div>
+        <div class="card mb-12">
+          <div class="compare-selector-grid">
+            <div class="field"><label for="compare-a">Modelo A</label><select id="compare-a" onchange="onCompareSelectionChange()"></select><span class="text-hint">El Modelo Activo se preselecciona como referencia.</span></div>
+            <button class="btn compare-swap" onclick="swapComparedModels()" aria-label="Intercambiar modelos">⇄ Intercambiar</button>
+            <div class="field"><label for="compare-b">Modelo B</label><select id="compare-b" onchange="onCompareSelectionChange()"></select><span class="text-hint">Los deltas se calculan como B − A.</span></div>
+          </div>
+          <div class="mt-16 flex justify-between flex-wrap gap-8">
+            <label class="filter-check"><input type="checkbox" id="compare-only-diffs" onchange="applyComparisonFilter()"> Mostrar solo diferencias</label>
+            <div class="flex gap-8"><button class="btn" onclick="clearComparison()">Nueva comparación</button><button class="btn btn-primary" onclick="compareModels()">Comparar</button></div>
+          </div>
+          <div id="compare-message" class="mt-12" aria-live="polite"></div>
+        </div>
+        <div id="compare-results"></div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app-shell -->
+
+<!-- Chart.js para gráficos de tiempos -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="comparison.js"></script>
+<script src="work_instruction_download.js"></script>
+
+<!-- ══════════ SCRIPTS ══════════ -->
+<script>
+/* ── Navigation ────────────────────────── */
+const PAGE_TITLES = {
+  home: 'Inicio',
+  pallets: 'Palletización',
+  ficha: 'Resumen del modelo',
+  personal: 'Dotación de línea',
+  specs: 'Especificaciones técnicas',
+  layouts: 'Layouts por modelo',
+  tiempos: 'Tiempos por puesto',
+  changes: 'Cambios de Ingeniería',
+  compare: 'Comparar modelos',
+  instructions: 'Instrucciones de Trabajo',
+  admin: 'Administración',
+};
+function switchPage(id, btn) {
+  if (id !== 'personal' && PERSONAL_DIRTY && !confirmDiscardPersonalChanges()) return false;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('topbar-title').textContent = PAGE_TITLES[id] || id;
+  return true;
+}
+
+/* ── API helper ─────────────────────────── */
+function base() { return document.getElementById('baseUrl').value.replace(/\/$/, ''); }
+
+async function api(path, opts = {}) {
+  let r;
+  try { r = await fetch(base() + path, opts); }
+  catch (_) { throw new Error('API no disponible. Verificá la conexión con el servidor.'); }
+  if (!r.ok) {
+    const messages = {401:'No autorizado.',404:'No existe información registrada.',422:'Datos inválidos.',500:'Error del servidor.',503:'Administración no configurada.'};
+    let detail = '';
+    try { detail = (await r.json()).detail || ''; } catch (_) {}
+    const error = new Error(detail || messages[r.status] || `Error HTTP ${r.status}`);
+    error.status = r.status;
+    throw error;
+  }
+  if (r.status === 204) return null;
+  const ct = r.headers.get('content-type') || '';
+  return ct.includes('json') ? r.json() : r.text();
+}
+
+async function apiOptional(path) {
+  try { return await api(path); }
+  catch (error) {
+    if (error.status === 404) return null;
+    throw error;
+  }
+}
+
+function setGlobalStatus(text, kind = '') {
+  const el = document.getElementById('global-status');
+  el.className = 'status-pill' + (kind ? ' ' + kind : '');
+  el.innerHTML = `<span class="dot"></span>${text}`;
+}
+
+/* ── Catalogue helpers ─────────────────── */
+let CATALOGUE = [];
+let MASTER_MODELS = [];
+let activeModel = null;
+let SYNCING_ACTIVE = false;
+let LINEAS    = ['L01', 'L03'];
+let INTEGRITY = null;
+let ACTIVE_ENGINEERING_CHANGES = [];
+
+async function loadCatalogo() {
+  try {
+    [CATALOGUE, MASTER_MODELS] = await Promise.all([api('/catalogo'), api('/modelos')]);
+    setGlobalStatus('Conectado', 'ok');
+    populateCaps();
+    populateQuickModelSearch();
+    restoreActiveModel();
+    await loadHomeMetrics();
+  } catch(e) {
+    setGlobalStatus('Sin conexión', 'err');
+  }
+}
+
+async function refreshCatalogAfterPalletSave() {
+  const activeId = activeModel?.model_id || sessionStorage.getItem('ACTIVE_MODEL_ID');
+  [CATALOGUE, MASTER_MODELS] = await Promise.all([api('/catalogo'), api('/modelos')]);
+  populateCaps();
+  populateQuickModelSearch();
+  populateComparisonSelectors();
+  const refreshedActive = activeId ? MASTER_MODELS.find(item => item.model_id === activeId) : null;
+  if (refreshedActive) setActiveModel(refreshedActive, false);
+  else if (activeId) changeActiveModel();
+  await loadHomeMetrics();
+  if (document.getElementById('page-ficha').classList.contains('active') && activeModel) await showFicha();
+  if (document.getElementById('page-compare').classList.contains('active')) {
+    const a = document.getElementById('compare-a').value;
+    const b = document.getElementById('compare-b').value;
+    if (a && b && a !== b) await compareModels();
+  }
+  if (document.getElementById('integrity-panel')) await loadIntegrityPanel();
+}
+
+async function loadLineas() {
+  try {
+    LINEAS = await api('/lineas');
+    const sel = document.getElementById('s-lin');
+    sel.innerHTML = LINEAS.map(l => `<option>${l}</option>`).join('');
+  } catch(_) {}
+}
+
+const PREFIXES = ['h', 'p', 'f', 'per', 's', 'l', 't'];
+
+function populateCaps() {
+  const caps = [...new Set(CATALOGUE.map(i => i.capacidad))].sort();
+  PREFIXES.forEach(pfx => {
+    const sel = document.getElementById(pfx + '-cap');
+    if (!sel) return;
+    sel.innerHTML = '<option value="">— Capacidad —</option>' + caps.map(c => `<option>${c}</option>`).join('');
+  });
+}
+
+function onCapChange(pfx) {
+  const cap = document.getElementById(pfx + '-cap').value;
+  const provSel = document.getElementById(pfx + '-prov');
+  const provs = [...new Set(CATALOGUE.filter(i => i.capacidad === cap).map(i => i.proveedor))].sort();
+  provSel.innerHTML = '<option value="">— Proveedor —</option>' + provs.map(p => `<option>${p}</option>`).join('');
+  document.getElementById(pfx + '-mod').innerHTML = '<option value="">— Modelo —</option>';
+}
+
+function onProvChange(pfx) {
+  const cap  = document.getElementById(pfx + '-cap').value;
+  const prov = document.getElementById(pfx + '-prov').value;
+  const mods = [...new Set(CATALOGUE.filter(i => i.capacidad === cap && i.proveedor === prov).map(i => i.modelo))].sort();
+  const modSel = document.getElementById(pfx + '-mod');
+  modSel.innerHTML = '<option value="">— Modelo —</option>' + mods.map(m => `<option>${m}</option>`).join('');
+  if (mods.length === 1) {
+    modSel.value = mods[0];
+    if (!SYNCING_ACTIVE) onModelChange(pfx);
+  }
+}
+
+function getSel(pfx) {
+  return {
+    cap:  document.getElementById(pfx + '-cap').value,
+    prov: document.getElementById(pfx + '-prov').value,
+    mod:  document.getElementById(pfx + '-mod').value,
+  };
+}
+
+function findMasterModel(cap, prov, mod) {
+  return MASTER_MODELS.find(item => item.capacidad === cap && item.proveedor === prov && item.modelo === mod) || null;
+}
+
+function onModelChange(pfx) {
+  if (SYNCING_ACTIVE) return;
+  const { cap, prov, mod } = getSel(pfx);
+  if (!cap || !prov || !mod) return;
+  const identity = findMasterModel(cap, prov, mod);
+  if (identity) {
+    if (!setActiveModel(identity)) { if (activeModel) syncSelections(activeModel); return; }
+    if (pfx === 'f' && document.getElementById('page-ficha').classList.contains('active')) showFicha();
+  }
+}
+
+function syncSelections(identity) {
+  SYNCING_ACTIVE = true;
+  try {
+    PREFIXES.forEach(pfx => {
+      const cap = document.getElementById(pfx + '-cap');
+      if (!cap) return;
+      cap.value = identity.capacidad;
+      onCapChange(pfx);
+      document.getElementById(pfx + '-prov').value = identity.proveedor;
+      onProvChange(pfx);
+      document.getElementById(pfx + '-mod').value = identity.modelo;
+    });
+  } finally {
+    SYNCING_ACTIVE = false;
+  }
+}
+
+function setActiveModel(identity, persist = true) {
+  if (PERSONAL_DIRTY && activeModel?.model_id !== identity.model_id && !confirmDiscardPersonalChanges()) return false;
+  activeModel = identity;
+  syncSelections(identity);
+  const label = `${identity.capacidad.toUpperCase()} | ${identity.proveedor.toUpperCase()} | ${identity.modelo.toUpperCase()}`;
+  document.getElementById('active-model-text').textContent = `${label} · ${identity.model_id}`;
+  document.getElementById('active-model-indicator').classList.add('ok');
+  document.getElementById('change-model-btn').classList.remove('hidden');
+  if (persist) sessionStorage.setItem('ACTIVE_MODEL_ID', identity.model_id);
+  renderHomeActiveModel();
+  loadActiveModelReminders(identity.model_id);
+  return true;
+}
+
+function restoreActiveModel() {
+  const modelId = sessionStorage.getItem('ACTIVE_MODEL_ID');
+  if (!modelId) return;
+  const identity = MASTER_MODELS.find(item => item.model_id === modelId);
+  if (identity) setActiveModel(identity, false);
+  else sessionStorage.removeItem('ACTIVE_MODEL_ID');
+}
+
+function changeActiveModel() {
+  if (PERSONAL_DIRTY && !confirmDiscardPersonalChanges()) return;
+  activeModel = null;
+  sessionStorage.removeItem('ACTIVE_MODEL_ID');
+  document.getElementById('active-model-text').textContent = 'Sin modelo activo';
+  document.getElementById('active-model-indicator').classList.remove('ok');
+  document.getElementById('change-model-btn').classList.add('hidden');
+  renderHomeActiveModel();
+  ACTIVE_ENGINEERING_CHANGES = [];
+  switchPage('home', document.querySelector('[data-page="home"]'));
+  document.getElementById('h-cap').focus();
+}
+
+function confirmDiscardPersonalChanges() {
+  if (!PERSONAL_DIRTY) return true;
+  if (!confirm('Hay cambios de dotación sin guardar. ¿Querés descartarlos?')) return false;
+  PERSONAL_DIRTY = false;
+  PERSONAL_EDITING = false;
+  return true;
+}
+
+function activeModelForSelection(pfx) {
+  const selection = getSel(pfx);
+  const identity = findMasterModel(selection.cap, selection.prov, selection.mod);
+  if (identity && (!activeModel || activeModel.model_id !== identity.model_id) && !setActiveModel(identity)) return activeModel;
+  return identity;
+}
+
+function openActivePage(page) {
+  if (!activeModel) {
+    document.getElementById('home-selection-message').innerHTML = alert_html('warn', 'Seleccioná un modelo antes de continuar.');
+    switchPage('home', document.querySelector('[data-page="home"]'));
+    return;
+  }
+  const button = document.querySelector(`[data-page="${page}"]`);
+  if (!switchPage(page, button)) return;
+  const loaders = {ficha: showFicha, specs: showSpecs, pallets: showPallet, personal: loadPersonal, layouts: showLayout, tiempos: loadTiempos, changes: loadEngineeringChanges};
+  if (loaders[page]) loaders[page]();
+}
+
+function openActiveDashboard() { openActivePage('ficha'); }
+
+function quickModelLabel(item) {
+  return `${item.capacidad.toUpperCase()} · ${item.proveedor.toUpperCase()} · ${item.modelo.toUpperCase()} — ${item.sku_bgh || 'sin SKU'}${item.pnb ? ' — ' + item.pnb : ''}`;
+}
+
+function populateQuickModelSearch() {
+  document.getElementById('quick-model-options').innerHTML = MASTER_MODELS
+    .map(item => `<option value="${htmlEscape(quickModelLabel(item))}"></option>`).join('');
+}
+
+function selectQuickModel() {
+  const input = document.getElementById('quick-model-search');
+  const query = input.value.trim().toLowerCase();
+  if (!query) return;
+  const exact = MASTER_MODELS.find(item => quickModelLabel(item).toLowerCase() === query);
+  const matches = exact ? [exact] : MASTER_MODELS.filter(item => [item.model_id, item.capacidad, item.proveedor, item.modelo, item.sku_bgh, item.pnb].filter(Boolean).some(value => String(value).toLowerCase().includes(query)));
+  const message = document.getElementById('home-selection-message');
+  if (matches.length === 1) {
+    setActiveModel(matches[0]);
+    input.value = quickModelLabel(matches[0]);
+    message.innerHTML = alert_html('ok', 'Modelo activo actualizado.');
+  } else if (!matches.length) message.innerHTML = alert_html('warn', 'No se encontró un modelo con ese criterio.');
+  else message.innerHTML = alert_html('info', `Hay ${matches.length} coincidencias. Elegí una opción de la lista.`);
+}
+
+function renderHomeActiveModel() {
+  const target = document.getElementById('home-active-model');
+  if (!target) return;
+  if (!activeModel) {
+    target.innerHTML = '<div class="empty-state"><strong>Sin modelo activo</strong><span>Usá el selector para iniciar una consulta de ingeniería.</span></div>';
+    return;
+  }
+  target.innerHTML = `<div class="card-title">Modelo activo</div>
+    <div class="model-name">${htmlEscape(activeModel.capacidad.toUpperCase())} · ${htmlEscape(activeModel.proveedor.toUpperCase())} · ${htmlEscape(activeModel.modelo.toUpperCase())}</div>
+    <div class="model-code">${htmlEscape(activeModel.sku_bgh || 'SKU no registrado')}</div>
+    ${activeModel.pnb ? `<span class="badge badge-blue mt-12">${htmlEscape(activeModel.pnb)}</span>` : ''}
+    <div class="text-hint mt-12">${htmlEscape(activeModel.model_id)}</div>
+    <div id="home-engineering-reminders" class="mt-12"></div>
+    <button class="btn btn-primary mt-16" onclick="openActiveDashboard()">Abrir ficha de ingeniería</button>`;
+}
+
+async function loadActiveModelReminders(modelId) {
+  try {
+    const changes = await api(`/modelos/${encodeURIComponent(modelId)}/cambios?status=active&remind_next_production=true`);
+    if (!activeModel || activeModel.model_id !== modelId) return;
+    ACTIVE_ENGINEERING_CHANGES = changes;
+    const target = document.getElementById('home-engineering-reminders');
+    if (target) target.innerHTML = changes.length ? `<div class="engineering-reminder-summary"><strong>⚠ ${changes.length} cambio${changes.length === 1 ? '' : 's'} vigente${changes.length === 1 ? '' : 's'}</strong><span>Hay información que debe revisarse antes de producir este modelo.</span><button class="btn btn-sm" onclick="openActivePage('changes')">Ver cambios</button></div>` : '';
+  } catch (error) {
+    const target = document.getElementById('home-engineering-reminders');
+    if (target && activeModel?.model_id === modelId) target.innerHTML = alert_html('err', htmlEscape(error.message));
+  }
+}
+
+async function loadHomeMetrics() {
+  try {
+    INTEGRITY = await api('/modelos/integridad');
+    const total = INTEGRITY.model_count;
+    const values = [
+      ['Modelos registrados', total],
+      ['Con especificaciones', total - INTEGRITY.products_without_specs.length],
+      ['Con dotación', total - INTEGRITY.products_without_personal.length],
+      ['Con layout', total - INTEGRITY.products_without_layout.length],
+      ['Con tiempos', total - INTEGRITY.products_without_tiempos.length],
+    ];
+    document.getElementById('home-system-metrics').innerHTML = values.map(([label, value]) => `<div class="metric"><div class="metric-value">${value}</div><div class="metric-label mt-4">${label}</div></div>`).join('');
+  } catch (error) {
+    document.getElementById('home-system-metrics').innerHTML = alert_html('err', htmlEscape(error.message));
+  }
+}
+
+function syncLayoutSelectionFromFicha(cap, prov, mod) {
+  const capSel = document.getElementById('l-cap');
+  if (!capSel) return;
+  capSel.value = cap;
+  onCapChange('l');
+  document.getElementById('l-prov').value = prov;
+  onProvChange('l');
+  document.getElementById('l-mod').value = mod;
+  showLayout();
+}
+
+/* ── Pallet viz ───────────────────────── */
+function palletViz(capas, cxc) {
+  let html = '<div class="pallet-viz">';
+  for (let c = 0; c < Math.min(capas, 4); c++) {
+    html += '<div class="pallet-row-viz">' + '<div class="pallet-box-viz"></div>'.repeat(Math.min(cxc, 10)) + '</div>';
+  }
+  if (capas > 4) html += `<div class="text-hint" style="margin-top:3px">+${capas - 4} capas más</div>`;
+  html += '</div>';
+  return html;
+}
+
+/* ── Page: Palletización ──────────────── */
+async function showPallet() {
+  const { cap, prov, mod } = getSel('p');
+  const el = document.getElementById('pallet-result');
+  if (!cap || !prov || !mod) { el.innerHTML = alert_html('warn', 'Seleccioná capacidad, proveedor y modelo.'); return; }
+  try {
+    const d = await api(`/pallets?capacidad=${encodeURIComponent(cap)}&proveedor=${encodeURIComponent(prov)}&modelo=${encodeURIComponent(mod)}`);
+    el.innerHTML = renderPalletInfo(d, cap, prov, mod);
+  } catch(e) { el.innerHTML = alert_html('err', e.message); }
+}
+
+async function calcPallets() {
+  const { cap, prov, mod } = getSel('p');
+  const cant = parseInt(document.getElementById('p-cant').value);
+  const el = document.getElementById('pallet-result');
+  if (!cap || !prov || !mod) { el.innerHTML = alert_html('warn', 'Seleccioná capacidad, proveedor y modelo.'); return; }
+  if (!cant || cant < 1)     { el.innerHTML = alert_html('warn', 'Ingresá una cantidad válida.'); return; }
+  try {
+    const [info, calc] = await Promise.all([
+      api(`/pallets?capacidad=${encodeURIComponent(cap)}&proveedor=${encodeURIComponent(prov)}&modelo=${encodeURIComponent(mod)}`),
+      api('/calcular-pallets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ capacidad: cap, proveedor: prov, modelo: mod, cantidad: cant }),
+      }),
+    ]);
+    el.innerHTML = renderCalcResult(info, calc);
+  } catch(e) { el.innerHTML = alert_html('err', e.message); }
+}
+
+function renderPalletInfo(d, cap, prov, mod) {
+  const geometryWarning = d.unidades_por_pallet !== d.capas * d.cajas_por_capa;
+  return `
+  ${geometryWarning ? alert_html('warn', 'La cantidad declarada no coincide con capas × cajas por capa. Requiere validación de Ingeniería/Logística.') : ''}
+  <div class="card">
+    <div class="flex justify-between mb-12 flex-wrap gap-8">
+      <div>
+        <div class="fw-600" style="font-size:15px">${cap.toUpperCase()} · ${prov.toUpperCase()} · ${mod.toUpperCase()}</div>
+        <div class="text-hint mt-4">SKU: <code>${htmlEscape(d.sku)}</code></div>
+      </div>
+      <div class="flex gap-8 flex-wrap">
+        <span class="badge badge-blue">${cap.toUpperCase()}</span>
+        <span class="badge badge-gray">${htmlEscape(d.orientacion)}</span>
+        <span class="badge badge-gray">${htmlEscape(d.embalaje)}</span>
+      </div>
+    </div>
+    <div class="grid-2 gap-12">
+      <div>
+        <div class="card-title">Configuración</div>
+        <div class="kv">
+          <div class="kv-row"><span>Unidades por pallet</span><span>${d.unidades_por_pallet}</span></div>
+          <div class="kv-row"><span>Capas</span><span>${d.capas}</span></div>
+          <div class="kv-row"><span>Cajas por capa</span><span>${d.cajas_por_capa}</span></div>
+          <div class="kv-row"><span>Apilable hasta</span><span>${d.apilable_hasta} pallet${d.apilable_hasta !== 1 ? 's' : ''}</span></div>
+        </div>
+        <div class="card-title mt-20">Dimensiones y peso</div>
+        <div class="kv">
+          <div class="kv-row"><span>Largo</span><span>${d.dim_pallet_mm[0]} mm</span></div>
+          <div class="kv-row"><span>Ancho</span><span>${d.dim_pallet_mm[1]} mm</span></div>
+          <div class="kv-row"><span>Alto</span><span>${d.dim_pallet_mm[2]} mm</span></div>
+          <div class="kv-row"><span>Peso unitario</span><span>${d.peso_unitario_kg} kg</span></div>
+          <div class="kv-row"><span>Peso máx. pallet</span><span>${d.peso_max_pallet_kg} kg</span></div>
+        </div>
+        ${d.notas && d.notas !== 'nan' ? `<div style="margin-top:12px;padding:9px 12px;border-left:2px solid var(--accent-lt);background:var(--accent-lt);border-radius:0 var(--r) var(--r) 0;font-size:12px;color:var(--accent-dk)">${htmlEscape(d.notas)}</div>` : ''}
+      </div>
+      <div>
+        <div class="card-title">Vista de capas</div>
+        ${palletViz(d.capas, d.cajas_por_capa)}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCalcResult(info, c) {
+  const pct = c.resto > 0 ? Math.round((c.resto / c.unidades_por_pallet) * 100) : 100;
+  const pesoPallet = (info.peso_unitario_kg || 0) * c.unidades_por_pallet;
+  const geometryWarning = info.unidades_por_pallet !== info.capas * info.cajas_por_capa;
+  let alertas = '';
+  if (c.alerta_altura) alertas += alert_html('warn', `Altura estimada apilada supera el umbral de depósito (1.850 mm).`);
+  if (c.alerta_peso)   alertas += alert_html('warn', `Peso estimado por pallet (${pesoPallet} kg) excede el límite de ${info.peso_max_pallet_kg} kg.`);
+  if (geometryWarning) alertas += alert_html('warn', 'La configuración declarada no coincide con capas × cajas por capa. Requiere validación de Ingeniería/Logística.');
+  if (!c.alerta_altura && !c.alerta_peso && !geometryWarning) alertas = alert_html('ok', 'Sin alertas de altura ni peso para esta configuración.');
+
+  return `
+  <div class="grid-auto gap-8 mb-12" style="margin-bottom:14px">
+    <div class="metric accent"><div class="metric-label">Pallets totales</div><div class="metric-value">${c.pallets_totales}</div><div class="metric-sub">${c.cantidad} unidades</div></div>
+    <div class="metric"><div class="metric-label">Pallets completos</div><div class="metric-value">${c.pallets_completos}</div><div class="metric-sub">${c.unidades_por_pallet} u/pallet</div></div>
+    <div class="metric"><div class="metric-label">Resto</div><div class="metric-value">${c.resto}</div><div class="metric-sub">${c.resto > 0 ? 'pallet incompleto' : 'sin resto'}</div></div>
+    <div class="metric"><div class="metric-label">Peso est./pallet</div><div class="metric-value">${Math.round(pesoPallet)}</div><div class="metric-sub">kg · máx ${info.peso_max_pallet_kg} kg</div></div>
+  </div>
+  <div style="margin-bottom:14px">${alertas}</div>
+  <div class="card">
+    <div class="grid-2 gap-12">
+      <div>
+        <div class="card-title">Desglose de pallet</div>
+        <div class="kv">
+          <div class="kv-row"><span>Capas</span><span>${info.capas}</span></div>
+          <div class="kv-row"><span>Cajas por capa</span><span>${info.cajas_por_capa}</span></div>
+          <div class="kv-row"><span>Dimensiones</span><span>${info.dim_pallet_mm[0]}×${info.dim_pallet_mm[1]}×${info.dim_pallet_mm[2]} mm</span></div>
+          <div class="kv-row"><span>Orientación</span><span>${htmlEscape(info.orientacion)}</span></div>
+          <div class="kv-row"><span>Embalaje</span><span>${htmlEscape(info.embalaje)}</span></div>
+          <div class="kv-row"><span>SKU</span><span><code>${htmlEscape(info.sku)}</code></span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card-title">Vista del pallet</div>
+        ${palletViz(info.capas, info.cajas_por_capa)}
+        ${c.resto > 0 ? `
+        <div style="margin-top:12px">
+          <div class="text-hint mb-4">Pallet parcial: ${c.resto} de ${c.unidades_por_pallet} (${pct}%)</div>
+          <div class="progress"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+
+async function reloadKB() {
+  try {
+    await apiAdmin('/reload', 'POST');
+    setGlobalStatus('KB recargada', 'ok');
+    setTimeout(() => setGlobalStatus('Conectado', 'ok'), 2000);
+  } catch(e) { setGlobalStatus('Error reload', 'err'); }
+}
+
+/* ── Page: Ficha ──────────────────────── */
+async function showFicha() {
+  const { cap, prov, mod } = getSel('f');
+  const el = document.getElementById('ficha-result');
+  if (!cap || !prov || !mod) { el.innerHTML = alert_html('warn', 'Seleccioná los tres campos.'); return; }
+  const identity = activeModelForSelection('f');
+  if (!identity) { el.innerHTML = alert_html('err', 'El modelo no existe en el catálogo maestro.'); return; }
+  try {
+    await ensureChangeConfiguration();
+    const [summary, changes] = await Promise.all([
+      api(`/modelos/${encodeURIComponent(identity.model_id)}/resumen`),
+      api(`/modelos/${encodeURIComponent(identity.model_id)}/cambios`),
+    ]);
+    el.innerHTML = renderModelSummary(summary, changes);
+  } catch(e) { el.innerHTML = alert_html('err', e.message); }
+}
+
+function renderModelSummary(summary, engineeringChanges = []) {
+  const identity = summary.identity;
+  const pallet = summary.palletizacion;
+  const personal = summary.personal;
+  const tiempos = summary.tiempos;
+  const specs = summary.specs || {};
+  const specLines = Object.keys(specs);
+  const firstSpec = specLines.length ? specs[specLines[0]] : null;
+  const totalPeople = personal?.tramos?.reduce((sum, tramo) => sum + (Number(tramo.personas) || 0), 0);
+  const criticalTime = tiempos?.tiempos?.length ? Math.max(...tiempos.tiempos) : null;
+  const statusLabels = {palletizacion:'Palletización', specs:'Especificaciones', personal:'Dotación', layout:'Layout', tiempos:'Tiempos'};
+  const statusBadges = Object.entries(summary.data_status).map(([key, value]) => {
+    const config = value === 'available' ? ['badge-green','✓ Disponible','Información registrada'] : value === 'warning' ? ['badge-warn','⚠ Advertencia','Existe información que requiere validación'] : ['badge-gray','— Faltante','No hay información registrada'];
+    return `<div class="metric" title="${config[2]}"><div class="metric-label">${statusLabels[key]}</div><span class="badge ${config[0]}">${config[1]}</span><div class="metric-sub">${config[2]}</div></div>`;
+  }).join('');
+  const metrics = [
+    pallet ? ['Unidades / pallet', pallet.unidades_por_pallet, 'unidades'] : null,
+    personal ? ['Dotación total', totalPeople, 'personas'] : null,
+    tiempos ? ['Ciclo límite', tiempos.limite, 'segundos'] : null,
+    criticalTime !== null ? ['Puesto crítico', criticalTime, 'segundos'] : null,
+    specLines.length ? ['Líneas', specLines.join(', '), `${specLines.length} configuración(es)`] : null,
+    firstSpec?.refrigerante ? ['Refrigerante', firstSpec.refrigerante, 'ficha técnica'] : null,
+  ].filter(Boolean).map(([label, value, unit]) => `<div class="metric"><div class="metric-label">${htmlEscape(label)}</div><div class="metric-value" style="font-size:20px">${htmlEscape(value)}</div><div class="metric-sub">${htmlEscape(unit)}</div></div>`).join('');
+  const activeChanges = engineeringChanges.filter(item => item.status === 'active');
+  const reminders = activeChanges.filter(item => item.remind_next_production);
+  const reminderItems = reminders.slice(0, 5).map(item => `<div class="engineering-reminder-item"><div><span class="badge badge-warn">⚠ ${htmlEscape(changeTypeLabel(item.change_type))}</span><strong>${htmlEscape(item.title)}</strong></div><div class="text-muted">${htmlEscape(item.description)}</div><div class="text-hint">Vigente desde: ${htmlEscape(formatHistoryDate(item.created_at))}</div></div>`).join('');
+  const engineeringSection = `<div class="card mt-12 engineering-memory"><div class="flex justify-between flex-wrap gap-8"><div class="card-title">Cambios y recordatorios de Ingeniería</div><button class="btn btn-sm" onclick="openActivePage('changes')">Ver historial completo</button></div><div class="grid-3 gap-12"><div class="metric"><div class="metric-value">${engineeringChanges.length}</div><div class="metric-label">Cambios registrados</div></div><div class="metric"><div class="metric-value">${activeChanges.length}</div><div class="metric-label">Vigentes</div></div><div class="metric"><div class="metric-value">${reminders.length}</div><div class="metric-label">Recordatorios</div></div></div>${reminders.length ? `<div class="card-title mt-20">⚠ A considerar en próxima producción</div>${reminderItems}` : `<div class="empty-state compact-empty"><strong>Sin recordatorios vigentes</strong><span>${engineeringChanges.length ? 'El historial no contiene recordatorios activos.' : 'Sin cambios de Ingeniería registrados para este modelo.'}</span>${getAdminKey() ? '<button class="btn btn-sm" onclick="openActivePage(\'changes\'); openChangeForm()">Registrar primer cambio</button>' : ''}</div>`}</div>`;
+
+  return `
+    <div class="card" style="border-left:3px solid var(--accent)">
+      <div class="flex justify-between flex-wrap gap-8">
+        <div>
+          <div class="card-title" style="margin-bottom:6px">Modelo activo · ${htmlEscape(identity.model_id)}</div>
+          <div class="fw-600" style="font-size:18px">${htmlEscape(identity.capacidad.toUpperCase())} · ${htmlEscape(identity.proveedor.toUpperCase())} · ${htmlEscape(identity.modelo.toUpperCase())}</div>
+          <div class="text-hint mt-4">SKU: <code>${htmlEscape(identity.sku_bgh || 'No registrado')}</code>${identity.pnb ? ` · PNB: <code>${htmlEscape(identity.pnb)}</code>` : ''}</div>
+        </div>
+      </div>
+      ${summary.warnings.map(message => alert_html('warn', htmlEscape(message))).join('')}
+      <hr>
+      <div class="context-actions" aria-label="Navegación del modelo">
+        <button class="btn btn-sm" onclick="openActivePage('specs')">Ver especificaciones</button>
+        <button class="btn btn-sm" onclick="openActivePage('pallets')">Ver palletización</button>
+        <button class="btn btn-sm" onclick="openActivePage('personal')">Ver dotación</button>
+        <button class="btn btn-sm" onclick="openActivePage('layouts')">Ver layout</button>
+        <button class="btn btn-sm" onclick="openActivePage('tiempos')">Ver tiempos</button>
+        <button class="btn btn-sm" onclick="openActivePage('changes')">Ver cambios de Ingeniería</button>
+      </div>
+      <hr>
+      <div class="card-title">Estado de información</div>
+      <div class="grid-auto mb-12">${statusBadges}</div>
+      <div class="card-title mt-20">Métricas disponibles</div>
+      <div class="grid-auto">${metrics || '<span class="text-muted">No hay métricas disponibles.</span>'}</div>
+    </div>${engineeringSection}`;
+}
+
+function renderFicha(info, per, cap, prov, mod, layout = null) {
+  const nombre = per?.nombre_modelo || `${cap.toUpperCase()} · ${prov.toUpperCase()} · ${mod.toUpperCase()}`;
+  const total = per?.tramos ? per.tramos.reduce((s, t) => s + (t.personas || 0), 0) : 0;
+  const layoutUrl = layout?.url || '';
+  const layoutNombre = layout?.nombre || 'Layout del modelo';
+  const layoutEstado = layout?.estado || 'Link disponible';
+  const layoutVersion = layout?.version || '';
+  const layoutFecha = layout?.fecha || '';
+  const layoutCard = layoutUrl ? `
+    <div class="alert alert-info mb-12">
+      <span>Este modelo tiene layout cargado. SharePoint debe abrirse en una nueva pestaña.</span>
+    </div>
+    <div class="flex gap-8 flex-wrap mb-12">
+      <a class="btn btn-primary" href="${htmlEscape(layoutUrl)}" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+        Abrir layout
+      </a>
+      <button class="btn" onclick="navigator.clipboard.writeText('${htmlEscape(layoutUrl)}').then(() => setGlobalStatus('Link copiado', 'ok')).catch(() => setGlobalStatus('No se pudo copiar', 'warn'))">Copiar link</button>
+    </div>
+    <div class="kv">
+      <div class="kv-row"><span>Nombre</span><span>${htmlEscape(layoutNombre)}</span></div>
+      <div class="kv-row"><span>Estado</span><span>${htmlEscape(layoutEstado)}</span></div>
+      ${layoutVersion ? `<div class="kv-row"><span>Versión</span><span>${htmlEscape(layoutVersion)}</span></div>` : ''}
+      ${layoutFecha ? `<div class="kv-row"><span>Actualización</span><span>${htmlEscape(layoutFecha)}</span></div>` : ''}
+    </div>
+  ` : `
+    <div class="alert alert-warn mb-12">
+      <span>Este modelo todavía no tiene layout cargado.</span>
+    </div>
+    <button class="btn" onclick="switchPage('layouts', document.querySelector('[data-page=layouts]')); syncLayoutSelectionFromFicha('${htmlEscape(cap)}','${htmlEscape(prov)}','${htmlEscape(mod)}')">
+      Cargar layout para este modelo
+    </button>
+  `;
+
+  let tramosHtml = '';
+  if (per?.tramos?.length) {
+    const COLORS = ['#2563EB','#16A34A','#D97706','#DC2626','#7C3AED','#0891B2','#DB2777','#65A30D'];
+    tramosHtml = per.tramos.map((t, i) => {
+      const pct = total > 0 ? Math.round((t.personas / total) * 100) : 0;
+      const col = COLORS[i % COLORS.length];
+      return `
+      <div style="display:grid;grid-template-columns:12px 1fr 50px 100px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+        <span style="width:10px;height:10px;border-radius:50%;background:${col};display:inline-block"></span>
+        <span style="font-size:13px">${htmlEscape(t.nombre)}</span>
+        <span style="font-size:14px;font-weight:600;text-align:center">${t.personas}</span>
+        <div>
+          <div class="progress"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div>
+          <div class="text-hint" style="margin-top:2px;font-size:10px">${pct}%</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  return `
+  <div class="card" style="border-left:3px solid var(--accent)">
+    <div class="flex justify-between mb-12 flex-wrap gap-8">
+      <div>
+        <div class="fw-600" style="font-size:16px">${htmlEscape(nombre)}</div>
+        <div class="text-hint mt-4">SKU: <code>${htmlEscape(info.sku)}</code></div>
+      </div>
+      <div class="flex gap-8 flex-wrap">
+        ${per?.ot  ? `<span class="badge badge-blue">${htmlEscape(per.ot)}</span>` : ''}
+        ${per?.pnb ? `<span class="badge badge-green">${htmlEscape(per.pnb)}</span>` : ''}
+        <span class="badge badge-gray">${cap.toUpperCase()}</span>
+      </div>
+    </div>
+    <hr>
+    <div class="card" style="background:var(--surface2);box-shadow:none;margin-top:14px">
+      <div class="card-title">Layout asociado</div>
+      ${layoutCard}
+    </div>
+    <div class="grid-2 gap-12 mt-16">
+      <div>
+        <div class="card-title">Palletización</div>
+        <div class="kv">
+          <div class="kv-row"><span>Unid. por pallet</span><span>${info.unidades_por_pallet}</span></div>
+          <div class="kv-row"><span>Capas / caja capa</span><span>${info.capas} / ${info.cajas_por_capa}</span></div>
+          <div class="kv-row"><span>Dimensiones</span><span>${info.dim_pallet_mm[0]}×${info.dim_pallet_mm[1]}×${info.dim_pallet_mm[2]} mm</span></div>
+          <div class="kv-row"><span>Peso unitario</span><span>${info.peso_unitario_kg} kg</span></div>
+          <div class="kv-row"><span>Peso máx.</span><span>${info.peso_max_pallet_kg} kg</span></div>
+          <div class="kv-row"><span>Apilable hasta</span><span>${info.apilable_hasta} pallet${info.apilable_hasta !== 1 ? 's' : ''}</span></div>
+          <div class="kv-row"><span>Orientación</span><span>${htmlEscape(info.orientacion)}</span></div>
+          <div class="kv-row"><span>Embalaje</span><span>${htmlEscape(info.embalaje)}</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card-title">Personal de línea · <strong style="color:var(--text)">${total} personas en total</strong></div>
+        ${tramosHtml || `<div class="text-muted" style="font-size:13px">Sin datos de personal. Configuralos en la sección "Personal de línea".</div>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── Page: Personal ───────────────────── */
+let PERSONAL_DATA = [];  // tramos actuales editando
+let PERSONAL_META = { nombre_modelo: '', ot: '', pnb: '' };
+let PERSONAL_KEY  = null;
+let PERSONAL_EDITING = false;
+let PERSONAL_DIRTY = false;
+
+const TRAMO_COLORS = ['#2563EB','#16A34A','#D97706','#DC2626','#7C3AED','#0891B2','#DB2777','#65A30D','#92400E','#1D4ED8'];
+
+async function loadPersonal() {
+  const { cap, prov, mod } = getSel('per');
+  if (!cap || !prov || !mod) {
+    document.getElementById('personal-result').innerHTML = alert_html('warn', 'Seleccioná los tres campos.');
+    return;
+  }
+  PERSONAL_KEY = { cap, prov, mod };
+  try {
+    const d = await api(`/personal?capacidad=${encodeURIComponent(cap)}&proveedor=${encodeURIComponent(prov)}&modelo=${encodeURIComponent(mod)}`);
+    PERSONAL_DATA = d.tramos.map(t => ({ ...t }));
+    PERSONAL_META = { nombre_modelo: d.nombre_modelo || '', ot: d.ot || '', pnb: d.pnb || '' };
+    PERSONAL_EDITING = false;
+    PERSONAL_DIRTY = false;
+    renderPersonalRead();
+  } catch(e) {
+    document.getElementById('personal-result').innerHTML = e.status === 404
+      ? `<div class="card empty-state"><strong>Sin datos de dotación</strong><span>No hay una dotación registrada para este modelo.</span>${getAdminKey() ? '<button class="btn btn-primary" onclick="createPersonal()">Crear dotación</button>' : ''}</div>`
+      : alert_html('err', e.message);
+  }
+}
+
+function renderPersonalRead() {
+  if (!PERSONAL_KEY) return;
+  const total = PERSONAL_DATA.reduce((sum,item)=>sum+Number(item.personas),0);
+  const max = PERSONAL_DATA.length ? PERSONAL_DATA.reduce((a,b)=>a.personas>=b.personas?a:b) : null;
+  const rows = PERSONAL_DATA.map(item => {
+    const percentage = total ? (Number(item.personas)/total)*100 : 0;
+    return `<tr><th>${htmlEscape(item.nombre)}</th><td class="mono">${item.personas}</td><td><div class="staff-share"><div class="progress"><div class="progress-fill" style="width:${percentage}%"></div></div><span>${percentage.toFixed(1)}%</span></div></td></tr>`;
+  }).join('');
+  document.getElementById('personal-result').innerHTML = `
+    <div id="personal-feedback" aria-live="polite"></div>
+    <div class="grid-4 mb-12">
+      <div class="metric accent"><div class="metric-value">${total}</div><div class="metric-label mt-4">Dotación total</div><div class="metric-sub">personas</div></div>
+      <div class="metric"><div class="metric-value">${PERSONAL_DATA.length}</div><div class="metric-label mt-4">Sectores</div></div>
+      <div class="metric"><div class="metric-value">${max ? max.personas : '—'}</div><div class="metric-label mt-4">Mayor dotación</div><div class="metric-sub">${max ? htmlEscape(max.nombre) : 'Sin datos'}</div></div>
+      <div class="metric"><div class="metric-value">${PERSONAL_DATA.length ? (total/PERSONAL_DATA.length).toFixed(1) : '—'}</div><div class="metric-label mt-4">Promedio por sector</div></div>
+    </div>
+    <div class="card"><div class="flex justify-between flex-wrap gap-8 mb-12"><div><div class="card-title" style="margin-bottom:4px">Dotación del modelo</div><div class="text-hint">Vista de consulta · ${PERSONAL_KEY.cap.toUpperCase()} / ${PERSONAL_KEY.prov.toUpperCase()} / ${PERSONAL_KEY.mod.toUpperCase()}</div></div>${getAdminKey() ? '<button class="btn" onclick="enterPersonalEdit()">Editar dotación</button>' : ''}</div>
+      <div class="table-scroll"><table class="technical-table staff-table"><thead><tr><th>Sector / proceso</th><th>Personas</th><th>Participación</th></tr></thead><tbody>${rows}<tr class="compare-total"><th>TOTAL</th><td>${total}</td><td>100%</td></tr></tbody></table></div>
+    </div>`;
+}
+
+function enterPersonalEdit() {
+  if (!getAdminKey()) return;
+  PERSONAL_EDITING = true;
+  PERSONAL_DIRTY = false;
+  renderPersonalEditor();
+}
+
+function createPersonal() {
+  if (!getAdminKey() || !PERSONAL_KEY) return;
+  PERSONAL_DATA = [];
+  PERSONAL_META = {nombre_modelo:'',ot:'',pnb:''};
+  enterPersonalEdit();
+}
+
+function markPersonalDirty() { if (PERSONAL_EDITING) PERSONAL_DIRTY = true; }
+
+async function cancelPersonalEdit() {
+  if (PERSONAL_DIRTY && !confirm('Hay cambios de dotación sin guardar. ¿Querés descartarlos?')) return;
+  PERSONAL_DIRTY = false;
+  PERSONAL_EDITING = false;
+  await loadPersonal();
+}
+
+function renderPersonalEditor() {
+  if (!PERSONAL_KEY) return;
+  const { cap, prov, mod } = PERSONAL_KEY;
+  const total = PERSONAL_DATA.reduce((s, t) => s + Math.max(0, parseInt(t.personas) || 0), 0);
+  const mayorIdx = PERSONAL_DATA.reduce((mi, t, i) => t.personas >= PERSONAL_DATA[mi].personas ? i : mi, 0);
+
+  const metaHtml = `
+  <div class="card mb-12">
+    <div class="card-title">Datos del modelo</div>
+    <div class="grid-3 gap-12">
+      <div class="field">
+        <label>Nombre del modelo</label>
+        <input type="text" id="meta-nombre" value="${htmlEscape(PERSONAL_META.nombre_modelo)}" placeholder="Ej: Midea Inverter 12.000 BTU" oninput="PERSONAL_META.nombre_modelo=this.value;markPersonalDirty()" />
+      </div>
+      <div class="field">
+        <label>Orden de trabajo (OT)</label>
+        <input type="text" id="meta-ot" value="${htmlEscape(PERSONAL_META.ot)}" placeholder="Ej: OT-2024-121" oninput="PERSONAL_META.ot=this.value;markPersonalDirty()" />
+      </div>
+      <div class="field">
+        <label>PNB</label>
+        <input type="text" id="meta-pnb" value="${htmlEscape(PERSONAL_META.pnb)}" placeholder="Ej: PNB-MD12-INV" oninput="PERSONAL_META.pnb=this.value;markPersonalDirty()" />
+      </div>
+    </div>
+  </div>`;
+
+  const metricsHtml = `
+  <div class="grid-4 gap-8" style="margin-bottom:14px">
+    <div class="metric accent">
+      <div class="metric-label">Total personas</div>
+      <div class="metric-value" id="pm-total">${total}</div>
+      <div class="metric-sub">en toda la línea</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Sectores</div>
+      <div class="metric-value">${PERSONAL_DATA.length}</div>
+      <div class="metric-sub">definidos</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Mayor sector</div>
+      <div class="metric-value" id="pm-mayor">${PERSONAL_DATA.length ? PERSONAL_DATA[mayorIdx].personas : 0}</div>
+      <div class="metric-sub" id="pm-mayor-nom">${PERSONAL_DATA.length ? htmlEscape(PERSONAL_DATA[mayorIdx].nombre) : '—'}</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Promedio</div>
+      <div class="metric-value">${PERSONAL_DATA.length ? Math.round(total / PERSONAL_DATA.length) : 0}</div>
+      <div class="metric-sub">personas / sector</div>
+    </div>
+  </div>`;
+
+  const tramosRows = PERSONAL_DATA.map((t, i) => {
+    const tot2 = PERSONAL_DATA.reduce((s, x) => s + Math.max(0, parseInt(x.personas) || 0), 0);
+    const pct = tot2 > 0 ? Math.round(((parseInt(t.personas) || 0) / tot2) * 100) : 0;
+    const col = TRAMO_COLORS[i % TRAMO_COLORS.length];
+    return `
+    <div class="tramo-row" id="trow-${i}">
+      <div class="move-btns">
+        <div class="move-btn" onclick="moveTramo(${i}, -1)">▲</div>
+        <div class="move-btn" onclick="moveTramo(${i},  1)">▼</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="width:10px;height:10px;border-radius:50%;background:${col};flex-shrink:0"></span>
+        <input class="tramo-nombre" value="${htmlEscape(t.nombre)}" oninput="PERSONAL_DATA[${i}].nombre=this.value;markPersonalDirty()" />
+      </div>
+      <input class="tramo-cant" type="number" min="0" max="999" value="${t.personas}"
+        oninput="PERSONAL_DATA[${i}].personas=this.valueAsNumber;markPersonalDirty();refreshTramosMetrics()" />
+      <div>
+        <div class="progress" style="margin-bottom:3px">
+          <div class="progress-fill" id="pbar-${i}" style="width:${pct}%;background:${col}"></div>
+        </div>
+        <div class="text-hint" id="ppct-${i}">${pct}%</div>
+      </div>
+      <button class="btn btn-danger btn-icon btn-sm" onclick="deleteTramo(${i})" title="Eliminar sector">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>`;
+  }).join('');
+
+  const editorHtml = `
+  <div class="alert alert-warn"><strong>MODO EDICIÓN</strong><span>Los cambios no se aplican hasta guardar.</span></div>
+  <div class="card">
+    <div class="flex justify-between mb-12 flex-wrap gap-8">
+      <div class="card-title" style="margin-bottom:0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Distribución por sector — ${cap.toUpperCase()} / ${prov.toUpperCase()} / ${mod.toUpperCase()}
+      </div>
+      <div class="flex gap-8 flex-wrap">
+        <button class="btn" onclick="cancelPersonalEdit()">Cancelar</button>
+        <button class="btn btn-ok" onclick="savePersonal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Guardar cambios
+        </button>
+      </div>
+    </div>
+    <div style="margin-bottom:8px">
+      <div style="display:grid;grid-template-columns:30px 1fr 80px 140px 34px;gap:8px;padding:0 0 8px;border-bottom:1px solid var(--border)">
+        <span></span>
+        <span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Sector / tramo</span>
+        <span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;text-align:center">Personas</span>
+        <span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Distribución</span>
+        <span></span>
+      </div>
+    </div>
+    <div id="tramos-container">${tramosRows}</div>
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+      <div class="flex gap-8 flex-wrap">
+        <input type="text" id="new-tramo-nombre" placeholder="Nombre del nuevo sector..." style="flex:1;min-width:160px;max-width:260px" />
+        <input type="number" id="new-tramo-cant" min="1" max="999" value="1" style="width:72px;text-align:center" />
+        <button class="btn btn-primary" onclick="addTramo()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Agregar sector
+        </button>
+      </div>
+    </div>
+  </div>`;
+
+  document.getElementById('personal-result').innerHTML = metaHtml + metricsHtml + editorHtml;
+}
+
+function refreshTramosMetrics() {
+  const total = PERSONAL_DATA.reduce((s, t) => s + Math.max(0, parseInt(t.personas) || 0), 0);
+  const el = id => document.getElementById(id);
+  if (el('pm-total')) el('pm-total').textContent = total;
+  if (PERSONAL_DATA.length && el('pm-mayor')) {
+    const max = PERSONAL_DATA.reduce((a, b) => a.personas >= b.personas ? a : b);
+    el('pm-mayor').textContent = max.personas;
+    if (el('pm-mayor-nom')) el('pm-mayor-nom').textContent = max.nombre;
+  }
+  PERSONAL_DATA.forEach((t, i) => {
+    const pct = total > 0 ? Math.round(((parseInt(t.personas) || 0) / total) * 100) : 0;
+    const pb = el('pbar-' + i);
+    const pp = el('ppct-' + i);
+    if (pb) pb.style.width = pct + '%';
+    if (pp) pp.textContent = pct + '%';
+  });
+}
+
+function moveTramo(i, dir) {
+  const j = i + dir;
+  if (j < 0 || j >= PERSONAL_DATA.length) return;
+  [PERSONAL_DATA[i], PERSONAL_DATA[j]] = [PERSONAL_DATA[j], PERSONAL_DATA[i]];
+  markPersonalDirty();
+  renderPersonalEditor();
+}
+
+function deleteTramo(i) {
+  PERSONAL_DATA.splice(i, 1);
+  markPersonalDirty();
+  renderPersonalEditor();
+}
+
+function addTramo() {
+  const nombre = (document.getElementById('new-tramo-nombre').value || '').trim();
+  const personas = Number(document.getElementById('new-tramo-cant').value);
+  if (!nombre) { document.getElementById('new-tramo-nombre').focus(); return; }
+  if (!Number.isInteger(personas) || personas < 0) { alert('Ingresá una cantidad de personas válida (0 o mayor).'); return; }
+  if (PERSONAL_DATA.some(item => item.nombre.trim().toLowerCase() === nombre.toLowerCase())) { alert('Ya existe un sector con ese nombre exacto.'); return; }
+  PERSONAL_DATA.push({ nombre, personas });
+  document.getElementById('new-tramo-nombre').value = '';
+  document.getElementById('new-tramo-cant').value = '1';
+  markPersonalDirty();
+  renderPersonalEditor();
+}
+
+async function savePersonal() {
+  if (!PERSONAL_KEY || !getAdminKey()) return;
+  const validation = ComparisonEngine.validatePersonnelRows(PERSONAL_DATA);
+  if (!validation.valid) { alert(validation.error); return; }
+  const { cap, prov, mod } = PERSONAL_KEY;
+  try {
+    await apiAdmin(`/personal?capacidad=${encodeURIComponent(cap)}&proveedor=${encodeURIComponent(prov)}&modelo=${encodeURIComponent(mod)}`, 'POST', {
+      nombre_modelo: PERSONAL_META.nombre_modelo,
+      ot: PERSONAL_META.ot,
+      pnb: PERSONAL_META.pnb,
+      tramos: PERSONAL_DATA,
+    });
+    PERSONAL_DIRTY = false;
+    PERSONAL_EDITING = false;
+    await loadPersonal();
+    const feedback = document.getElementById('personal-feedback');
+    if (feedback) feedback.innerHTML = alert_html('ok', 'Dotación actualizada correctamente.');
+  } catch(e) { alert('Error al guardar: ' + e.message); }
+}
+
+/* ── Page: Specs ──────────────────────── */
+async function showSpecs() {
+  const { cap, prov, mod } = getSel('s');
+  const lin = document.getElementById('s-lin').value;
+  const el = document.getElementById('specs-result');
+  if (!cap || !prov || !mod || !lin) { el.innerHTML = alert_html('warn', 'Completá todos los campos.'); return; }
+  try {
+    const d = await api(`/specs?capacidad=${encodeURIComponent(cap)}&proveedor=${encodeURIComponent(prov)}&modelo=${encodeURIComponent(mod)}&linea=${encodeURIComponent(lin)}`);
+    el.innerHTML = renderSpecs(d, cap, prov, mod, lin);
+  } catch(e) {
+    el.innerHTML = e.status === 404
+      ? `<div class="card empty-state"><strong>Sin especificaciones</strong><span>No hay una ficha técnica registrada para este modelo y línea.</span></div>`
+      : alert_html('err', e.message);
+  }
+}
+
+function renderSpecs(d, cap, prov, mod, lin) {
+  return `
+  <div class="card">
+    <div class="flex justify-between mb-12 flex-wrap gap-8">
+      <div class="fw-600" style="font-size:15px">${cap.toUpperCase()} · ${prov.toUpperCase()} · ${mod.toUpperCase()} — <span class="badge badge-blue">${lin.toUpperCase()}</span></div>
+      <span class="badge badge-gray">${htmlEscape(d.refrigerante)}</span>
+    </div>
+    <div class="grid-3 gap-12 technical-sections">
+      <div>
+        <div class="card-title">Producto y eléctrico</div>
+        <div class="kv">
+          ${activeModel?.sku_bgh ? `<div class="kv-row"><span>SKU</span><span><code>${htmlEscape(activeModel.sku_bgh)}</code></span></div>` : ''}
+          <div class="kv-row"><span>BTUs</span><span>${parseInt(d.btus).toLocaleString()}</span></div>
+          <div class="kv-row"><span>Consumo</span><span>${d.consumo_w} W</span></div>
+          <div class="kv-row"><span>Eficiencia SEER</span><span>${d.eficiencia_seer}</span></div>
+          <div class="kv-row"><span>Refrigerante</span><span>${htmlEscape(d.refrigerante)}</span></div>
+          <div class="kv-row"><span>Línea</span><span>${htmlEscape(lin.toUpperCase())}</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card-title">Unidad interior</div>
+        <div class="kv">
+          <div class="kv-row"><span>Nivel sonoro</span><span>${d.ruido_ui_db} dB</span></div>
+          <div class="kv-row"><span>Dimensiones L×A×H</span><span>${d.ui_dim_mm[0]}×${d.ui_dim_mm[1]}×${d.ui_dim_mm[2]} mm</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card-title">Unidad exterior</div>
+        <div class="kv">
+          <div class="kv-row"><span>Nivel sonoro</span><span>${d.ruido_ue_db} dB</span></div>
+          <div class="kv-row"><span>Dimensiones L×A×H</span><span>${d.ue_dim_mm[0]}×${d.ue_dim_mm[1]}×${d.ue_dim_mm[2]} mm</span></div>
+        </div>
+      </div>
+    </div>
+    ${d.nota ? `<div style="margin-top:12px;padding:9px 12px;border-left:2px solid var(--accent-lt);background:var(--accent-lt);border-radius:0 var(--r) var(--r) 0;font-size:12px;color:var(--accent-dk)">${htmlEscape(d.nota)}</div>` : ''}
+  </div>`;
+}
+
+async function reloadSpecs() {
+  try {
+    await apiAdmin('/reload-specs', 'POST');
+    setGlobalStatus('Specs recargadas', 'ok');
+    setTimeout(() => setGlobalStatus('Conectado', 'ok'), 2000);
+  } catch(e) { setGlobalStatus('Error', 'err'); }
+}
+
+
+/* ── Page: Layouts ────────────────────── */
+function htmlEscape(v) {
+  return String(v ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+async function showLayout() {
+  const { cap, prov, mod } = getSel('l');
+  const el = document.getElementById('layout-result');
+  if (!cap || !prov || !mod) {
+    el.innerHTML = alert_html('warn', 'Seleccioná capacidad, proveedor y modelo.');
+    return;
+  }
+
+  try {
+    const d = await api(`/layouts?capacidad=${encodeURIComponent(cap)}&proveedor=${encodeURIComponent(prov)}&modelo=${encodeURIComponent(mod)}`);
+    el.innerHTML = renderLayoutEditor(d, cap, prov, mod, true);
+  } catch(e) {
+    el.innerHTML = e.status === 404 ? renderLayoutEditor({}, cap, prov, mod, false) : alert_html('err', e.message);
+  }
+}
+
+function renderLayoutEditorEmpty() {
+  const { cap, prov, mod } = getSel('l');
+  const el = document.getElementById('layout-result');
+  if (!cap || !prov || !mod) {
+    el.innerHTML = alert_html('warn', 'Seleccioná capacidad, proveedor y modelo antes de agregar un link.');
+    return;
+  }
+  el.innerHTML = renderLayoutEditor({}, cap, prov, mod, false);
+}
+
+function renderLayoutEditor(d, cap, prov, mod, exists) {
+  const url = d.url || '';
+  const nombre = d.nombre || '';
+  const descripcion = d.descripcion || '';
+  const estado = d.estado || 'Link disponible';
+  const version = d.version || '';
+  const fecha = d.fecha || '';
+  const invalidDate = fecha && !isValidIsoDate(fecha);
+
+  return `
+  <div class="card">
+    <div class="flex justify-between mb-12 flex-wrap gap-8">
+      <div>
+        <div class="card-title" style="margin-bottom:6px">Layout del modelo</div>
+        <div class="fw-600" style="font-size:15px">${cap.toUpperCase()} · ${prov.toUpperCase()} · ${mod.toUpperCase()}</div>
+        <div class="text-hint mt-4">${exists ? 'Link cargado para este modelo.' : 'Todavía no hay link cargado para este modelo.'}</div>
+      </div>
+      <div class="flex gap-8 flex-wrap">
+        <span class="badge badge-blue">${cap.toUpperCase()}</span>
+        <span class="badge badge-gray">${prov.toUpperCase()}</span>
+        <span class="badge badge-gray">${mod.toUpperCase()}</span>
+      </div>
+    </div>
+
+    ${invalidDate ? alert_html('warn', `Fecha registrada: ${htmlEscape(fecha)} · Fecha pendiente de validación.`) : ''}
+
+    ${url ? `
+      <div class="alert alert-info mb-12">
+        <span>SharePoint no permite visualizar este archivo dentro del sistema. Abrilo desde el botón en una nueva pestaña.</span>
+      </div>
+
+      <div class="mt-16 flex gap-8 flex-wrap">
+        <a class="btn btn-primary" href="${htmlEscape(url)}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+          Abrir layout en SharePoint
+        </a>
+        <button class="btn" onclick="copyLayoutLink()">Copiar link</button>
+      </div>
+    ` : ''}
+
+    <hr>
+
+    <div class="card-title">Agregar / editar link</div>
+    <div class="grid-3 gap-12">
+      <div class="field">
+        <label>Nombre del layout</label>
+        <input type="text" id="layout-nombre" value="${htmlEscape(nombre)}" placeholder="Ej: Layout 12K Midea INV" />
+      </div>
+      <div class="field">
+        <label>Estado</label>
+        <select id="layout-estado">
+          ${['Link disponible','Actual','En prueba','Obsoleto'].map(x => `<option ${x === estado ? 'selected' : ''}>${x}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field">
+        <label>Versión</label>
+        <input type="text" id="layout-version" value="${htmlEscape(version)}" placeholder="Ej: v1, v2" />
+      </div>
+    </div>
+
+    <div class="grid-2 gap-12 mt-12">
+      <div class="field">
+        <label>Link del layout</label>
+        <input type="text" id="layout-url" value="${htmlEscape(url)}" placeholder="Pegá acá el link de SharePoint" />
+      </div>
+      <div class="field">
+        <label>Fecha / actualización</label>
+        <input type="text" id="layout-fecha" value="${htmlEscape(fecha)}" placeholder="Ej: 2026-05-05" />
+      </div>
+    </div>
+
+    <div class="field mt-12">
+      <label>Descripción / nota</label>
+      <input type="text" id="layout-descripcion" value="${htmlEscape(descripcion)}" placeholder="Ej: Layout vigente cargado en nube compartida" />
+    </div>
+
+    <div class="mt-16 flex gap-8 flex-wrap">
+      <button class="btn btn-ok" onclick="saveLayoutLink()">
+        Guardar link
+      </button>
+      <button class="btn btn-danger" onclick="deleteLayoutLink()" ${exists ? '' : 'disabled'}>
+        Eliminar link
+      </button>
+    </div>
+  </div>`;
+}
+
+function isValidIsoDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+  if (!match) return false;
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return date.getUTCFullYear() === Number(match[1]) && date.getUTCMonth() === Number(match[2]) - 1 && date.getUTCDate() === Number(match[3]);
+}
+
+function currentLayoutSelectionOrWarn() {
+  const sel = getSel('l');
+  const el = document.getElementById('layout-result');
+  if (!sel.cap || !sel.prov || !sel.mod) {
+    el.innerHTML = alert_html('warn', 'Seleccioná capacidad, proveedor y modelo.');
+    return null;
+  }
+  return sel;
+}
+
+async function saveLayoutLink() {
+  const sel = currentLayoutSelectionOrWarn();
+  if (!sel) return;
+
+  const body = {
+    nombre: document.getElementById('layout-nombre')?.value || '',
+    url: document.getElementById('layout-url')?.value || '',
+    descripcion: document.getElementById('layout-descripcion')?.value || '',
+    estado: document.getElementById('layout-estado')?.value || 'Link disponible',
+    version: document.getElementById('layout-version')?.value || '',
+    fecha: document.getElementById('layout-fecha')?.value || '',
+  };
+
+  if (!body.url.trim()) {
+    document.getElementById('layout-result').insertAdjacentHTML('afterbegin', alert_html('warn', 'Pegá un link antes de guardar.'));
+    return;
+  }
+
+  try {
+    await apiAdmin(`/layouts?capacidad=${encodeURIComponent(sel.cap)}&proveedor=${encodeURIComponent(sel.prov)}&modelo=${encodeURIComponent(sel.mod)}`, 'PUT', body);
+    setGlobalStatus('Layout guardado', 'ok');
+    showLayout();
+  } catch(e) {
+    document.getElementById('layout-result').insertAdjacentHTML('afterbegin', alert_html('err', e.message));
+  }
+}
+
+async function deleteLayoutLink() {
+  const sel = currentLayoutSelectionOrWarn();
+  if (!sel) return;
+
+  try {
+    await apiAdmin(`/layouts?capacidad=${encodeURIComponent(sel.cap)}&proveedor=${encodeURIComponent(sel.prov)}&modelo=${encodeURIComponent(sel.mod)}`, 'DELETE');
+    setGlobalStatus('Layout eliminado', 'ok');
+    document.getElementById('layout-result').innerHTML = renderLayoutEditor({}, sel.cap, sel.prov, sel.mod, false);
+  } catch(e) {
+    document.getElementById('layout-result').insertAdjacentHTML('afterbegin', alert_html('err', e.message));
+  }
+}
+
+function copyLayoutLink() {
+  const url = document.getElementById('layout-url')?.value || '';
+  if (!url) return;
+  navigator.clipboard.writeText(url)
+    .then(() => setGlobalStatus('Link copiado', 'ok'))
+    .catch(() => setGlobalStatus('No se pudo copiar', 'warn'));
+}
+
+async function reloadLayouts() {
+  try {
+    await apiAdmin('/reload-layouts', 'POST');
+    document.getElementById('layout-result').innerHTML = alert_html('ok', 'Layouts recargados correctamente.');
+  } catch(e) { document.getElementById('layout-result').innerHTML = alert_html('err', e.message); }
+}
+
+/* ── Admin ────────────────────────────── */
+let ADMIN_API_KEY = '';
+function getAdminKey() { return ADMIN_API_KEY; }
+function setAdminKey(k) { ADMIN_API_KEY = k || ''; }
+
+function setAdminStatus(text, kind = '') {
+  const el = document.getElementById('admin-status');
+  el.className = 'status-pill' + (kind ? ' ' + kind : '');
+  el.innerHTML = `<span class="dot"></span>${text}`;
+}
+
+async function adminLogin() {
+  const key = document.getElementById('adminKey').value.trim();
+  if (!key) { alert('Ingresá una API Key.'); return; }
+  setAdminKey(key);
+  setAdminStatus('Verificando…');
+  try {
+    await apiAdmin('/admin/verify');
+    document.getElementById('admin-panel').classList.remove('hidden');
+    document.getElementById('adminKey').value = '';
+    setAdminStatus('Conectado', 'ok');
+    loadIntegrityPanel();
+    if (document.getElementById('page-personal').classList.contains('active')) loadPersonal();
+    if (document.getElementById('page-changes').classList.contains('active')) loadEngineeringChanges();
+    renderHomeActiveModel();
+    if (activeModel) loadActiveModelReminders(activeModel.model_id);
+  } catch (e) {
+    setAdminKey('');
+    document.getElementById('admin-panel').classList.add('hidden');
+    setAdminStatus('No autorizado', 'err');
+    alert(e.message);
+  }
+}
+
+async function loadIntegrityPanel() {
+  const target = document.getElementById('integrity-panel');
+  try {
+    const data = await api('/modelos/integridad');
+    INTEGRITY = data;
+    const warningModels = data.models_with_warnings || [];
+    const cards = [
+      ['Productos', data.model_count], ['Sin specs', data.products_without_specs.length],
+      ['Sin dotación', data.products_without_personal.length], ['Sin layout', data.products_without_layout.length],
+      ['Sin tiempos', data.products_without_tiempos.length], ['Con advertencias', warningModels.length],
+    ];
+    const sharedSkus = Object.entries(data.duplicate_sku_references || {});
+    target.innerHTML = `<div class="grid-auto">${cards.map(([label,value]) => `<div class="metric"><div class="metric-value">${value}</div><div class="metric-label mt-4">${label}</div></div>`).join('')}</div>
+      <div class="grid-2 mt-16">
+        <div><div class="fw-600 mb-12">Anomalías de relación</div>
+          ${data.specs_without_product.length ? data.specs_without_product.map(item => `<div class="data-issue">⚠ Spec sin producto: <code>${htmlEscape(item)}</code></div>`).join('') : '<div class="text-muted">Sin specs huérfanas.</div>'}
+        </div>
+        <div><div class="fw-600 mb-12">Referencias compartidas</div>
+          ${sharedSkus.length ? sharedSkus.map(([sku,ids]) => `<div class="data-issue">⚠ <code>${htmlEscape(sku)}</code><br><span class="text-hint">${ids.map(htmlEscape).join(', ')}</span></div>`).join('') : '<div class="text-muted">Sin SKU compartidos.</div>'}
+        </div>
+      </div>`;
+  } catch (error) { target.innerHTML = alert_html('err', htmlEscape(error.message)); }
+}
+
+function adminLogout() {
+  if (PERSONAL_DIRTY && !confirmDiscardPersonalChanges()) return;
+  setAdminKey('');
+  document.getElementById('admin-panel').classList.add('hidden');
+  clearGrid('pallet'); clearGrid('specs');
+  setAdminStatus('Desconectado');
+  if (document.getElementById('page-personal').classList.contains('active')) loadPersonal();
+  closeChangeForm();
+  if (document.getElementById('page-changes').classList.contains('active')) loadEngineeringChanges();
+  renderHomeActiveModel();
+  if (activeModel) loadActiveModelReminders(activeModel.model_id);
+}
+
+async function switchAdminTab(which) {
+  document.getElementById('admin-panel-pallet').classList.toggle('hidden', which !== 'pallet');
+  document.getElementById('admin-panel-specs').classList.toggle('hidden',  which !== 'specs');
+  document.getElementById('admin-panel-models').classList.toggle('hidden', which !== 'models');
+  document.getElementById('tab-pallet-csv').classList.toggle('active', which === 'pallet');
+  document.getElementById('tab-specs-csv').classList.toggle('active',  which === 'specs');
+  document.getElementById('tab-models').classList.toggle('active', which === 'models');
+  if (which === 'models') { await loadIntegrityPanel(); renderAdminModels(); }
+}
+
+function toggleNewModelForm(show) {
+  document.getElementById('new-model-form').classList.toggle('hidden', !show);
+  if (!show) resetAdminModelForm();
+  if (show) document.getElementById('new-model-capacity').focus();
+}
+
+function resetAdminModelForm(){
+  document.getElementById('edit-model-id').value='';document.getElementById('model-form-title').textContent='Alta de nuevo modelo';document.getElementById('create-model-btn').textContent='Crear modelo';
+  ['new-model-capacity','new-model-provider','new-model-name','new-model-sku','new-model-pnb'].forEach(id=>{const el=document.getElementById(id);el.value='';el.disabled=false});
+}
+
+function editAdminModel(modelId){
+  const item=MASTER_MODELS.find(model=>model.model_id===modelId);if(!item)return;
+  toggleNewModelForm(true);document.getElementById('edit-model-id').value=item.model_id;document.getElementById('model-form-title').textContent=`Editar metadatos · ${item.model_id}`;document.getElementById('create-model-btn').textContent='Guardar metadatos';
+  [['new-model-capacity','capacidad'],['new-model-provider','proveedor'],['new-model-name','modelo'],['new-model-sku','sku_bgh'],['new-model-pnb','pnb']].forEach(([id,key])=>document.getElementById(id).value=item[key]||'');
+  ['new-model-capacity','new-model-provider','new-model-name'].forEach(id=>document.getElementById(id).disabled=true);
+}
+
+function renderAdminModels() {
+  const missingPallet = new Set(INTEGRITY?.master_models_without_pallet || []);
+  document.getElementById('model-admin-list').innerHTML = MASTER_MODELS.map(item => {
+    const key = `${item.capacidad}/${item.proveedor}/${item.modelo}`;
+    return `<tr><td><code>${htmlEscape(item.model_id)}</code></td><td>${htmlEscape(item.capacidad)}</td><td>${htmlEscape(item.proveedor)}</td><td>${htmlEscape(item.modelo)}</td><td>${htmlEscape(item.sku_bgh||'—')}</td><td>${htmlEscape(item.pnb||'—')}</td><td><span class="badge">${missingPallet.has(key)?'Sin datos':'Registrada'}</span></td><td><button class="btn btn-sm" onclick="editAdminModel('${item.model_id}')">Editar metadatos</button></td></tr>`;
+  }).join('');
+}
+
+async function saveAdminModel() {
+  const button=document.getElementById('create-model-btn'), message=document.getElementById('model-admin-message');
+  const editingId=document.getElementById('edit-model-id').value;
+  const payload={capacidad:document.getElementById('new-model-capacity').value,proveedor:document.getElementById('new-model-provider').value,modelo:document.getElementById('new-model-name').value,sku_bgh:document.getElementById('new-model-sku').value||null,pnb:document.getElementById('new-model-pnb').value||null};
+  if(!payload.capacidad.trim()||!payload.proveedor.trim()||!payload.modelo.trim()){message.innerHTML=alert_html('warn','Capacidad, proveedor y modelo son obligatorios.');return}
+  button.disabled=true;
+  try {
+    const created=editingId
+      ? await apiAdmin(`/admin/modelos/${encodeURIComponent(editingId)}`,'PATCH',{sku_bgh:payload.sku_bgh,pnb:payload.pnb})
+      : await apiAdmin('/admin/modelos','POST',payload);
+    await refreshCatalogAfterPalletSave();
+    await loadIntegrityPanel();
+    await loadInstructionLibrary();
+    renderAdminModels();toggleNewModelForm(false);
+    message.innerHTML=alert_html('ok',editingId?`Metadatos de ${htmlEscape(created.model_id)} actualizados correctamente.`:`Modelo ${htmlEscape(created.model_id)} creado correctamente.`);
+  } catch(error) { message.innerHTML=alert_html('err',htmlEscape(error.message)); }
+  finally { button.disabled=false; }
+}
+
+async function apiAdmin(path, method = 'GET', body = null) {
+  const headers = { 'X-API-Key': getAdminKey() };
+  if (body && method !== 'GET') headers['Content-Type'] = 'application/json';
+  return api(path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+}
+
+/* ── CSV ↔ Grid ─────────────────────── */
+const PALLET_COLS = [
+  {k:'capacidad',       label:'Capacidad',       cls:''},
+  {k:'proveedor',       label:'Proveedor',        cls:''},
+  {k:'modelo',          label:'Modelo',           cls:''},
+  {k:'unidades_por_pallet', label:'U/Pallet',     cls:'narrow'},
+  {k:'capas',           label:'Capas',            cls:'narrow'},
+  {k:'cajas_por_capa',  label:'Cjas/Capa',        cls:'narrow'},
+  {k:'dim_pallet_l_mm', label:'L mm',             cls:'narrow'},
+  {k:'dim_pallet_a_mm', label:'A mm',             cls:'narrow'},
+  {k:'dim_pallet_h_mm', label:'H mm',             cls:'narrow'},
+  {k:'peso_unitario_kg',label:'Peso u. kg',       cls:'narrow'},
+  {k:'peso_max_pallet_kg',label:'Peso máx kg',    cls:'narrow'},
+  {k:'apilable_hasta',  label:'Apilable',         cls:'narrow'},
+  {k:'orientacion',     label:'Orientación',      cls:''},
+  {k:'embalaje',        label:'Embalaje',         cls:''},
+  {k:'sku',             label:'SKU',              cls:'wide'},
+  {k:'notas',           label:'Notas',            cls:'wide'},
+];
+
+const SPECS_COLS = [
+  {k:'capacidad',       label:'Capacidad',        cls:''},
+  {k:'proveedor',       label:'Proveedor',        cls:''},
+  {k:'modelo',          label:'Modelo',           cls:''},
+  {k:'linea',           label:'Línea',            cls:'narrow'},
+  {k:'btus',            label:'BTUs',             cls:'narrow'},
+  {k:'consumo_w',       label:'W',                cls:'narrow'},
+  {k:'eficiencia_seer', label:'SEER',             cls:'narrow'},
+  {k:'ruido_ui_db',     label:'dB UI',            cls:'narrow'},
+  {k:'ruido_ue_db',     label:'dB UE',            cls:'narrow'},
+  {k:'ui_dim_mm_l',     label:'UI L',             cls:'narrow'},
+  {k:'ui_dim_mm_a',     label:'UI A',             cls:'narrow'},
+  {k:'ui_dim_mm_h',     label:'UI H',             cls:'narrow'},
+  {k:'ue_dim_mm_l',     label:'UE L',             cls:'narrow'},
+  {k:'ue_dim_mm_a',     label:'UE A',             cls:'narrow'},
+  {k:'ue_dim_mm_h',     label:'UE H',             cls:'narrow'},
+  {k:'refrigerante',    label:'Refrig.',          cls:'narrow'},
+  {k:'nota',            label:'Nota',             cls:'wide'},
+];
+
+// In-memory data for each grid
+let GRID_DATA = { pallet: [], specs: [] };
+
+function parseCsv(text) {
+  const lines = text.trim().split('\n');
+  if (lines.length < 1) return { headers: [], rows: [] };
+  const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+  const rows = lines.slice(1).filter(l => l.trim()).map(line => {
+    const vals = [];
+    let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') { inQ = !inQ; }
+      else if (ch === ',' && !inQ) { vals.push(cur.trim()); cur = ''; }
+      else { cur += ch; }
+    }
+    vals.push(cur.trim());
+    const obj = {};
+    headers.forEach((h, i) => obj[h] = vals[i] !== undefined ? vals[i] : '');
+    return obj;
+  });
+  return { headers, rows };
+}
+
+function rowsToCsv(rows, cols) {
+  const headers = cols.map(c => c.k).join(',');
+  const lines = rows.map(row =>
+    cols.map(c => {
+      const v = String(row[c.k] ?? '');
+      return v.includes(',') || v.includes('"') ? `"${v.replace(/"/g,'""')}"` : v;
+    }).join(',')
+  );
+  return [headers, ...lines].join('\n');
+}
+
+function buildGrid(gridId, emptyId, cols, data) {
+  const table = document.getElementById(gridId);
+  const empty = document.getElementById(emptyId);
+  if (!data.length) { table.style.display = 'none'; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  table.style.display = '';
+
+  // Header
+  table.querySelector('thead').innerHTML = `<tr>
+    <th class="grid-row-num">#</th>
+    ${cols.map(c => `<th>${c.label}</th>`).join('')}
+    <th style="width:44px"></th>
+  </tr>`;
+
+  // Body
+  table.querySelector('tbody').innerHTML = data.map((row, ri) => `
+    <tr id="gr-${gridId}-${ri}">
+      <td class="grid-row-num">${ri + 1}</td>
+      ${cols.map(c => `
+        <td><input class="grid-cell ${c.cls}" value="${escHtml(row[c.k] ?? '')}"
+          data-grid="${gridId === 'grid-pallet' ? 'pallet' : 'specs'}" data-row="${ri}" data-col="${c.k}"
+          oninput="GRID_DATA['${gridId === 'grid-pallet' ? 'pallet' : 'specs'}'][${ri}]['${c.k}']=this.value"
+        /></td>`).join('')}
+      <td style="text-align:center">
+        <button class="grid-del" onclick="deleteGridRow('${gridId === 'grid-pallet' ? 'pallet' : 'specs'}',${ri})" title="Eliminar fila">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </td>
+    </tr>`).join('');
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function clearGrid(which) {
+  GRID_DATA[which] = [];
+  const gridId = which === 'pallet' ? 'grid-pallet' : 'grid-specs';
+  const emptyId = which === 'pallet' ? 'pallet-grid-empty' : 'specs-grid-empty';
+  const table = document.getElementById(gridId);
+  const empty = document.getElementById(emptyId);
+  table.querySelector('thead').innerHTML = '';
+  table.querySelector('tbody').innerHTML = '';
+  table.style.display = 'none';
+  empty.style.display = 'block';
+}
+
+function deleteGridRow(which, ri) {
+  GRID_DATA[which].splice(ri, 1);
+  buildGrid(
+    which === 'pallet' ? 'grid-pallet' : 'grid-specs',
+    which === 'pallet' ? 'pallet-grid-empty' : 'specs-grid-empty',
+    which === 'pallet' ? PALLET_COLS : SPECS_COLS,
+    GRID_DATA[which]
+  );
+}
+
+function addEmptyRow(which) {
+  const cols = which === 'pallet' ? PALLET_COLS : SPECS_COLS;
+  const empty = {};
+  cols.forEach(c => empty[c.k] = '');
+  GRID_DATA[which].push(empty);
+  buildGrid(
+    which === 'pallet' ? 'grid-pallet' : 'grid-specs',
+    which === 'pallet' ? 'pallet-grid-empty' : 'specs-grid-empty',
+    cols, GRID_DATA[which]
+  );
+  // Scroll to bottom
+  const wrap = document.getElementById(which === 'pallet' ? 'grid-pallet' : 'grid-specs').closest('div[style*="overflow"]');
+  if (wrap) wrap.scrollTop = wrap.scrollHeight;
+}
+
+// Load
+async function loadCsvGrid() {
+  try {
+    setAdminStatus('Cargando…');
+    const txt = await apiAdmin('/admin/csv');
+    const { rows } = parseCsv(txt);
+    // Fill missing keys
+    GRID_DATA.pallet = rows.map(r => {
+      const out = {};
+      PALLET_COLS.forEach(c => out[c.k] = r[c.k] ?? '');
+      return out;
+    });
+    buildGrid('grid-pallet', 'pallet-grid-empty', PALLET_COLS, GRID_DATA.pallet);
+    setAdminStatus(`${rows.length} filas cargadas`, 'ok');
+  } catch(e) { setAdminStatus('Error', 'err'); alert(e.message); }
+}
+
+async function loadSpecsGrid() {
+  try {
+    setAdminStatus('Cargando…');
+    const txt = await apiAdmin('/admin/specs');
+    const { rows } = parseCsv(txt);
+    GRID_DATA.specs = rows.map(r => {
+      const out = {};
+      SPECS_COLS.forEach(c => out[c.k] = r[c.k] ?? '');
+      return out;
+    });
+    buildGrid('grid-specs', 'specs-grid-empty', SPECS_COLS, GRID_DATA.specs);
+    setAdminStatus(`${rows.length} filas cargadas`, 'ok');
+  } catch(e) { setAdminStatus('Error', 'err'); alert(e.message); }
+}
+
+// Save
+async function saveCsvGrid() {
+  try {
+    if (!GRID_DATA.pallet.length) { alert('No hay datos para guardar. Cargá primero del servidor.'); return; }
+    setAdminStatus('Guardando…');
+    const csv = rowsToCsv(GRID_DATA.pallet, PALLET_COLS);
+    const result = await apiAdmin('/admin/csv/replace', 'POST', { csv_text: csv });
+    if (result.catalog_status !== 'synchronized') throw new Error('CSV guardado, pero el catálogo maestro no confirmó la sincronización.');
+    await refreshCatalogAfterPalletSave();
+    setAdminStatus(`Datos guardados (${GRID_DATA.pallet.length} filas). Catálogo maestro sincronizado.`, 'ok');
+  } catch(e) { setAdminStatus('Error', 'err'); alert(e.message); }
+}
+
+async function saveSpecsGrid() {
+  try {
+    if (!GRID_DATA.specs.length) { alert('No hay datos para guardar. Cargá primero del servidor.'); return; }
+    setAdminStatus('Guardando…');
+    const csv = rowsToCsv(GRID_DATA.specs, SPECS_COLS);
+    await apiAdmin('/admin/specs/replace', 'POST', { csv_text: csv });
+    setAdminStatus(`Guardado (${GRID_DATA.specs.length} filas)`, 'ok');
+  } catch(e) { setAdminStatus('Error', 'err'); alert(e.message); }
+}
+
+// Add row buttons
+function addPalletRow() { addEmptyRow('pallet'); }
+function addSpecsRow()  { addEmptyRow('specs');  }
+
+// Export
+function exportCsvGrid(filename, which) {
+  const cols = which === 'pallet' ? PALLET_COLS : SPECS_COLS;
+  const csv = rowsToCsv(GRID_DATA[which], cols);
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Import from file
+function importCsvGrid(inputId, which) {
+  const f = document.getElementById(inputId).files?.[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const { rows } = parseCsv(e.target.result);
+    const cols = which === 'pallet' ? PALLET_COLS : SPECS_COLS;
+    GRID_DATA[which] = rows.map(r => {
+      const out = {};
+      cols.forEach(c => out[c.k] = r[c.k] ?? '');
+      return out;
+    });
+    buildGrid(
+      which === 'pallet' ? 'grid-pallet' : 'grid-specs',
+      which === 'pallet' ? 'pallet-grid-empty' : 'specs-grid-empty',
+      cols, GRID_DATA[which]
+    );
+    setAdminStatus(`Importado (${rows.length} filas)`, 'ok');
+  };
+  reader.readAsText(f, 'utf-8');
+}
+
+// Keep old textarea functions as stubs to avoid reference errors
+function loadCsvText() { loadCsvGrid(); }
+function saveCsvText() { saveCsvGrid(); }
+function loadSpecsText() { loadSpecsGrid(); }
+function saveSpecsText() { saveSpecsGrid(); }
+function exportCsv() {}
+function importFile() {}
+
+// ================================
+// MEMORIA DE INGENIERÍA
+// ================================
+let CHANGE_CONFIG = {change_types:{}, statuses:{}};
+let ENGINEERING_CHANGES = [];
+let EDITING_CHANGE_ID = null;
+
+function changeTypeLabel(value) { return CHANGE_CONFIG.change_types[value] || value || 'Sin categoría'; }
+function changeStatusLabel(value) { return CHANGE_CONFIG.statuses[value] || value || 'Sin estado'; }
+function formatHistoryDate(value) {
+  if (!value) return '—';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? String(value) : new Intl.DateTimeFormat('es-AR', {dateStyle:'short', timeStyle:'short'}).format(date);
+}
+
+async function ensureChangeConfiguration() {
+  if (Object.keys(CHANGE_CONFIG.change_types).length) return;
+  CHANGE_CONFIG = await api('/cambios/configuracion');
+  const fill = (id, values, emptyLabel) => {
+    const select = document.getElementById(id);
+    const current = select.value;
+    select.innerHTML = emptyLabel ? `<option value="">${emptyLabel}</option>` : '';
+    Object.entries(values).forEach(([value, label]) => select.add(new Option(label, value)));
+    if ([...select.options].some(option => option.value === current)) select.value = current;
+  };
+  fill('changes-status-filter', CHANGE_CONFIG.statuses, 'Todos');
+  fill('changes-type-filter', CHANGE_CONFIG.change_types, 'Todas');
+  fill('change-type', CHANGE_CONFIG.change_types, '');
+  fill('change-status', CHANGE_CONFIG.statuses, '');
+}
+
+async function loadEngineeringChanges() {
+  if (!activeModel) return;
+  const requestedModelId = activeModel.model_id;
+  const message = document.getElementById('changes-message');
+  try {
+    await ensureChangeConfiguration();
+    document.getElementById('changes-model-heading').textContent = `${activeModel.capacidad.toUpperCase()} · ${activeModel.proveedor.toUpperCase()} · ${activeModel.modelo.toUpperCase()} · ${activeModel.sku_bgh || 'SKU no registrado'} · ${activeModel.model_id}`;
+    document.getElementById('new-change-btn').classList.toggle('hidden', !getAdminKey());
+    const params = new URLSearchParams();
+    const statusFilter = document.getElementById('changes-status-filter').value;
+    const typeFilter = document.getElementById('changes-type-filter').value;
+    const reminderFilter = document.getElementById('changes-reminder-filter').value;
+    if (statusFilter) params.set('status', statusFilter);
+    if (typeFilter) params.set('change_type', typeFilter);
+    if (reminderFilter) params.set('remind_next_production', reminderFilter);
+    const changes = await api(`/modelos/${encodeURIComponent(requestedModelId)}/cambios?${params}`);
+    if (!activeModel || activeModel.model_id !== requestedModelId) return;
+    ENGINEERING_CHANGES = changes;
+    renderEngineeringChanges();
+    message.innerHTML = '';
+  } catch (error) { message.innerHTML = alert_html('err', htmlEscape(error.message)); }
+}
+
+function renderEngineeringChanges() {
+  const body = document.getElementById('changes-table-body');
+  body.innerHTML = ENGINEERING_CHANGES.length ? ENGINEERING_CHANGES.map(item => `<tr class="history-row${item.status === 'active' && item.remind_next_production ? ' is-reminder' : ''}" tabindex="0" onclick="showEngineeringChange('${htmlEscape(item.change_id)}')" onkeydown="if(event.key==='Enter')showEngineeringChange('${htmlEscape(item.change_id)}')"><td><code>${htmlEscape(item.change_id)}</code></td><td>${htmlEscape(changeStatusLabel(item.status))}</td><td>${htmlEscape(changeTypeLabel(item.change_type))}</td><td>${htmlEscape(item.title)}</td><td>${htmlEscape(item.sector || '—')}</td><td>${htmlEscape(formatHistoryDate(item.created_at))}</td><td>${item.remind_next_production ? '⚠ Sí' : '— No'}</td></tr>`).join('') : `<tr><td colspan="7"><div class="empty-state compact-empty"><strong>Sin cambios de Ingeniería registrados para este modelo.</strong><span>La memoria técnica comenzará cuando se registre el primer cambio.</span>${getAdminKey() ? '<button class="btn btn-sm" onclick="openChangeForm()">Registrar primer cambio</button>' : ''}</div></td></tr>`;
+  document.getElementById('change-detail').innerHTML = '<div class="empty-state"><strong>Seleccioná un cambio</strong><span>El detalle técnico se mostrará aquí.</span></div>';
+}
+
+function showEngineeringChange(changeId) {
+  const item = ENGINEERING_CHANGES.find(change => change.change_id === changeId);
+  if (!item) return;
+  const detailRows = [
+    ['Estado',changeStatusLabel(item.status)],['Categoría',changeTypeLabel(item.change_type)],['Sector / proceso',item.sector],
+    ['Material anterior',item.old_code],['Material nuevo',item.new_code],['Motivo',item.reason],
+    ['Creado',formatHistoryDate(item.created_at)],['Actualizado',formatHistoryDate(item.updated_at)],
+    ['Responsable',item.created_by],['Recordar próxima producción',item.remind_next_production ? 'Sí' : 'No'],['Observaciones',item.notes],
+  ];
+  document.getElementById('change-detail').innerHTML = `<div class="flex justify-between gap-8"><div><div class="card-title">${htmlEscape(item.change_id)}</div><div class="fw-600">${htmlEscape(item.title)}</div></div>${getAdminKey() ? `<button class="btn btn-sm" onclick="openChangeForm('${htmlEscape(item.change_id)}')">Editar</button>` : ''}</div><div class="engineering-description mt-16">${htmlEscape(item.description)}</div><div class="kv mt-16">${detailRows.filter(([,value])=>value !== null && value !== undefined && value !== '').map(([label,value])=>`<div class="kv-row"><span>${htmlEscape(label)}</span><span>${htmlEscape(value)}</span></div>`).join('')}</div>`;
+}
+
+async function openChangeForm(changeId = null) {
+  if (!getAdminKey() || !activeModel) return;
+  await ensureChangeConfiguration();
+  const item = changeId ? ENGINEERING_CHANGES.find(change => change.change_id === changeId) : null;
+  EDITING_CHANGE_ID = item?.change_id || null;
+  document.getElementById('change-form').reset();
+  document.getElementById('change-form-title').textContent = item ? `Editar ${item.change_id}` : 'Registrar cambio';
+  document.getElementById('change-form-model').textContent = `Modelo fijo: ${activeModel.capacidad.toUpperCase()} · ${activeModel.proveedor.toUpperCase()} · ${activeModel.modelo.toUpperCase()} · ${activeModel.model_id}`;
+  document.getElementById('change-type').value = item?.change_type || 'engineering_observation';
+  document.getElementById('change-title').value = item?.title || '';
+  document.getElementById('change-sector').value = item?.sector || '';
+  document.getElementById('change-description').value = item?.description || '';
+  document.getElementById('change-old-code').value = item?.old_code || '';
+  document.getElementById('change-new-code').value = item?.new_code || '';
+  document.getElementById('change-reason').value = item?.reason || '';
+  document.getElementById('change-created-by').value = item?.created_by || '';
+  document.getElementById('change-status').value = item?.status || 'evaluation';
+  document.getElementById('change-notes').value = item?.notes || '';
+  document.getElementById('change-reminder').checked = Boolean(item?.remind_next_production);
+  toggleMaterialFields();
+  document.getElementById('change-form-card').classList.remove('hidden');
+  document.getElementById('change-title').focus();
+}
+
+function toggleMaterialFields() {
+  document.getElementById('change-material-fields').classList.toggle('material-fields-muted', document.getElementById('change-type').value !== 'material_component');
+}
+
+function closeChangeForm() {
+  EDITING_CHANGE_ID = null;
+  document.getElementById('change-form').reset();
+  document.getElementById('change-form-card').classList.add('hidden');
+}
+
+function changeFormPayload() {
+  const value = id => document.getElementById(id).value.trim() || null;
+  return {
+    change_type: document.getElementById('change-type').value,
+    title: value('change-title'), sector: value('change-sector'), description: value('change-description'),
+    old_code: value('change-old-code'), new_code: value('change-new-code'), reason: value('change-reason'),
+    status: document.getElementById('change-status').value,
+    remind_next_production: document.getElementById('change-reminder').checked,
+    created_by: value('change-created-by'), notes: value('change-notes'),
+  };
+}
+
+async function saveEngineeringChange(event) {
+  event.preventDefault();
+  if (!activeModel || !getAdminKey()) return;
+  const message = document.getElementById('changes-message');
+  try {
+    const wasEditing = Boolean(EDITING_CHANGE_ID);
+    const item = EDITING_CHANGE_ID
+      ? await apiAdmin(`/cambios/${encodeURIComponent(EDITING_CHANGE_ID)}`, 'PATCH', changeFormPayload())
+      : await apiAdmin(`/modelos/${encodeURIComponent(activeModel.model_id)}/cambios`, 'POST', changeFormPayload());
+    closeChangeForm();
+    await loadEngineeringChanges();
+    await loadActiveModelReminders(activeModel.model_id);
+    message.innerHTML = alert_html('ok', `Cambio ${htmlEscape(item.change_id)} ${wasEditing ? 'actualizado' : 'registrado'} correctamente.`);
+    if (document.getElementById('page-ficha').classList.contains('active')) await showFicha();
+  } catch (error) { message.innerHTML = alert_html('err', htmlEscape(error.message)); }
+}
+
+// ================================
+// COMPARADOR DE MODELOS
+// ================================
+let COMPARE_SUMMARIES = null;
+
+function comparisonOption(item) {
+  return `${item.capacidad.toUpperCase()} · ${item.proveedor.toUpperCase()} · ${item.modelo.toUpperCase()} — ${item.sku_bgh || 'sin SKU'}`;
+}
+
+function populateComparisonSelectors() {
+  const options = '<option value="">— Seleccionar modelo —</option>' + MASTER_MODELS.map(item => `<option value="${item.model_id}">${htmlEscape(comparisonOption(item))}</option>`).join('');
+  ['compare-a','compare-b'].forEach(id => {
+    const select = document.getElementById(id);
+    const current = select.value;
+    select.innerHTML = options;
+    if (MASTER_MODELS.some(item => item.model_id === current)) select.value = current;
+  });
+}
+
+function openComparator() {
+  if (!switchPage('compare', document.querySelector('[data-page="compare"]'))) return;
+  populateComparisonSelectors();
+  if (activeModel && !document.getElementById('compare-a').value) document.getElementById('compare-a').value = activeModel.model_id;
+  document.getElementById('compare-message').innerHTML = '';
+}
+
+function onCompareSelectionChange() {
+  document.getElementById('compare-message').innerHTML = '';
+}
+
+function clearComparison() {
+  document.getElementById('compare-a').value = activeModel?.model_id || '';
+  document.getElementById('compare-b').value = '';
+  document.getElementById('compare-results').innerHTML = '';
+  document.getElementById('compare-message').innerHTML = '';
+  document.getElementById('compare-only-diffs').checked = false;
+  COMPARE_SUMMARIES = null;
+}
+
+async function swapComparedModels() {
+  const a = document.getElementById('compare-a'), b = document.getElementById('compare-b');
+  [a.value, b.value] = [b.value, a.value];
+  if (a.value && b.value) await compareModels();
+}
+
+async function compareModels() {
+  const idA = document.getElementById('compare-a').value;
+  const idB = document.getElementById('compare-b').value;
+  const message = document.getElementById('compare-message');
+  if (!idA || !idB) { message.innerHTML = alert_html('warn', 'Seleccioná Modelo A y Modelo B.'); return; }
+  if (idA === idB) { message.innerHTML = alert_html('warn', 'Seleccioná dos modelos diferentes para realizar la comparación.'); return; }
+  message.innerHTML = alert_html('info', 'Cargando fichas de ingeniería…');
+  try {
+    const [a, b] = await Promise.all([api(`/modelos/${encodeURIComponent(idA)}/resumen`), api(`/modelos/${encodeURIComponent(idB)}/resumen`)]);
+    COMPARE_SUMMARIES = {a, b};
+    document.getElementById('compare-results').innerHTML = renderComparison(a, b);
+    message.innerHTML = '';
+    applyComparisonFilter();
+  } catch (error) { message.innerHTML = alert_html('err', htmlEscape(error.message)); }
+}
+
+function comparisonIdentity(summary, side) {
+  const item = summary.identity;
+  return `<div class="compare-model-head"><span class="compare-side">Modelo ${side}</span><div class="model-name">${htmlEscape(item.capacidad.toUpperCase())} · ${htmlEscape(item.proveedor.toUpperCase())} · ${htmlEscape(item.modelo.toUpperCase())}</div><div class="model-code">${htmlEscape(item.sku_bgh || 'SKU no registrado')}</div>${item.pnb ? `<span class="badge badge-blue">${htmlEscape(item.pnb)}</span>` : ''}<div class="text-hint">${htmlEscape(item.model_id)}</div></div>`;
+}
+
+function comparisonValue(value, unit = '') {
+  return value === null || value === undefined ? '<span class="missing-value">Sin dato</span>' : `${htmlEscape(value)}${unit ? ' ' + unit : ''}`;
+}
+
+function deltaText(a, b, digits = 1) {
+  const delta = ComparisonEngine.numericDelta(a, b);
+  if (delta === null) return '<span class="missing-value">—</span>';
+  const rounded = Number(delta.toFixed(digits));
+  return rounded > 0 ? `+${rounded}` : String(rounded);
+}
+
+function compareTable(title, rows, columns) {
+  if (!rows.length) return '';
+  return `<section class="compare-section card"><div class="card-title">${htmlEscape(title)}</div><div class="table-scroll"><table class="compare-table"><thead><tr>${columns.map(column => `<th>${htmlEscape(column)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div></section>`;
+}
+
+function comparisonTableColumns(a, b, firstColumn = 'Parámetro', resultColumn = 'Resultado') {
+  return [firstColumn, ComparisonEngine.comparisonModelLabel(a), ComparisonEngine.comparisonModelLabel(b), resultColumn];
+}
+
+function compareRow(label, a, b, options = {}) {
+  const equal = a !== null && a !== undefined && b !== null && b !== undefined && String(a) === String(b);
+  const result = options.numeric ? deltaText(a, b, options.digits ?? 1) : a == null || b == null ? '— Sin dato' : equal ? '= Igual' : '≠ Diferente';
+  return `<tr data-comparison-row data-equal="${equal}"><th>${htmlEscape(label)}</th><td>${comparisonValue(a, options.unit)}</td><td>${comparisonValue(b, options.unit)}</td><td class="${equal ? 'delta-zero' : 'delta-change'}">${result}</td></tr>`;
+}
+
+function firstSpecification(summary) {
+  const specs = summary.specs || {};
+  const line = Object.keys(specs)[0];
+  return line ? specs[line] : null;
+}
+
+function timeMetrics(item) {
+  if (!item?.tiempos?.length) return null;
+  const max = Math.max(...item.tiempos);
+  return {limit:item.limite, count:item.tiempos.length, average:item.tiempos.reduce((a,b)=>a+b,0)/item.tiempos.length, max, critical:item.tiempos.indexOf(max)+1, exceeded:item.tiempos.filter(value=>value>item.limite).length};
+}
+
+function renderComparability(a, b) {
+  const labels = {palletizacion:'Palletización',specs:'Especificaciones',personal:'Dotación',layout:'Layout',tiempos:'Tiempos'};
+  const states = ComparisonEngine.dataComparability(a, b);
+  const display = {available:['✓','Comparable','badge-green'],partial:['⚠','Parcial','badge-warn'],warning:['⚠','Requiere validación','badge-warn'],missing:['—','Sin datos','badge-gray']};
+  return `<div class="card mb-12"><div class="card-title">Comparabilidad</div><div class="grid-auto">${Object.entries(states).map(([key,value]) => { const d=display[value.state]; return `<div class="metric"><div class="metric-label">${labels[key]}</div><span class="badge ${d[2]}">${d[0]} ${d[1]}</span><div class="metric-sub">A: ${value.a} · B: ${value.b}</div></div>`; }).join('')}</div></div>`;
+}
+
+function renderPersonnelHighlights(rows, totalA, totalB) {
+  if (totalA === null || totalB === null) return '';
+  const comparable = rows.filter(row => row.delta !== null);
+  const increase = comparable.filter(row => row.delta > 0).sort((a,b)=>b.delta-a.delta)[0];
+  const reduction = comparable.filter(row => row.delta < 0).sort((a,b)=>a.delta-b.delta)[0];
+  const unchanged = comparable.filter(row => row.delta === 0).length;
+  const totalDelta = totalB - totalA;
+  const cards = [
+    ['Dotación A',totalA,'personas'],['Dotación B',totalB,'personas'],['Diferencia total',totalDelta > 0 ? `+${totalDelta}` : totalDelta,'B − A'],
+    ['Mayor incremento',increase ? `${increase.name} · +${increase.delta}` : '—','personas'],
+    ['Mayor reducción',reduction ? `${reduction.name} · ${reduction.delta}` : '—','personas'],['Sin cambios',unchanged,'sectores comparables'],
+  ];
+  return `<div class="card mt-12"><div class="card-title">Resumen de dotación</div><div class="grid-auto">${cards.map(([label,value,sub])=>`<div class="metric"><div class="metric-label">${htmlEscape(label)}</div><div class="metric-value compact-value">${htmlEscape(value)}</div><div class="metric-sub">${htmlEscape(sub)}</div></div>`).join('')}</div></div>`;
+}
+
+function renderComparison(a, b) {
+  const standardColumns = comparisonTableColumns(a, b);
+  const deltaColumns = comparisonTableColumns(a, b, 'Sector / proceso', 'Δ B − A');
+  const timeColumns = comparisonTableColumns(a, b, 'Parámetro / puesto', 'Δ B − A');
+  const totalA = ComparisonEngine.totalPersonnel(a.personal), totalB = ComparisonEngine.totalPersonnel(b.personal);
+  const timesA = timeMetrics(a.tiempos), timesB = timeMetrics(b.tiempos);
+  const specA = firstSpecification(a), specB = firstSpecification(b);
+  const executive = [
+    ['Dotación', totalA, totalB, 'personas'], ['Ciclo límite', timesA?.limit, timesB?.limit, 's'],
+    ['Unidades / pallet', a.palletizacion?.unidades_por_pallet, b.palletizacion?.unidades_por_pallet, 'u'],
+    ['Refrigerante', specA?.refrigerante, specB?.refrigerante, ''],
+  ].filter(([,left,right]) => left != null || right != null).map(([label,left,right,unit]) => compareRow(label,left,right,{numeric:typeof left==='number' || typeof right==='number',unit}));
+
+  const palletFields = [
+    ['Unidades / pallet','unidades_por_pallet',true,''],['Capas','capas',true,''],['Cajas / capa','cajas_por_capa',true,''],
+    ['Dimensiones L×A×H','dim_pallet_mm',false,'mm'],['Peso unitario','peso_unitario_kg',true,'kg'],['Peso máximo pallet','peso_max_pallet_kg',true,'kg'],
+    ['Orientación','orientacion',false,''],['Apilabilidad','apilable_hasta',true,''],['Embalaje','embalaje',false,''],
+  ].map(([label,key,numeric,unit]) => { let left=a.palletizacion?.[key], right=b.palletizacion?.[key]; if (Array.isArray(left)) left=left.join('×'); if(Array.isArray(right)) right=right.join('×'); return compareRow(label,left,right,{numeric,unit}); });
+
+  const personnelRows = ComparisonEngine.alignPersonnel(a.personal,b.personal);
+  const personnelTableRows = personnelRows.map(row => `<tr data-comparison-row data-equal="${row.equal}"><th>${htmlEscape(row.name)}</th><td>${comparisonValue(row.a)}</td><td>${comparisonValue(row.b)}</td><td class="${row.delta === 0 ? 'delta-zero' : 'delta-change'}">${row.delta === null ? '—' : deltaText(row.a,row.b,0)}</td></tr>`);
+  if (a.personal || b.personal) personnelTableRows.push(`<tr class="compare-total"><th>TOTAL</th><td>${comparisonValue(totalA)}</td><td>${comparisonValue(totalB)}</td><td>${deltaText(totalA,totalB,0)}</td></tr>`);
+
+  const specSections = [...new Set([...Object.keys(a.specs || {}),...Object.keys(b.specs || {})])].sort().map(line => {
+    const left=a.specs?.[line], right=b.specs?.[line];
+    const fields=[['BTU','btus',true,''],['Consumo','consumo_w',true,'W'],['SEER','eficiencia_seer',true,''],['Refrigerante','refrigerante',false,''],['Ruido UI','ruido_ui_db',true,'dB'],['Ruido UE','ruido_ue_db',true,'dB'],['Dimensiones UI','ui_dim_mm',false,'mm'],['Dimensiones UE','ue_dim_mm',false,'mm']];
+    const rows=fields.map(([label,key,numeric,unit])=>{let x=left?.[key],y=right?.[key];if(Array.isArray(x))x=x.join('×');if(Array.isArray(y))y=y.join('×');return compareRow(label,x,y,{numeric,unit});});
+    return compareTable(`Especificaciones · ${line}`, rows, standardColumns);
+  }).join('');
+
+  const timeRows = [['Ciclo límite',timesA?.limit,timesB?.limit,'s'],['Cantidad de puestos',timesA?.count,timesB?.count,''],['Promedio',timesA?.average,timesB?.average,'s'],['Puesto crítico',timesA?.critical,timesB?.critical,''],['Tiempo máximo',timesA?.max,timesB?.max,'s'],['Puestos sobre ciclo',timesA?.exceeded,timesB?.exceeded,'']].map(([label,left,right,unit])=>compareRow(label,left,right,{numeric:true,unit}));
+  if (a.tiempos?.tiempos && b.tiempos?.tiempos) for(let index=0;index<Math.max(a.tiempos.tiempos.length,b.tiempos.tiempos.length);index++) timeRows.push(compareRow(`P${index+1}`,a.tiempos.tiempos[index],b.tiempos.tiempos[index],{numeric:true,unit:'s'}));
+
+  const layoutRows = [['Existencia',a.layout?'Disponible':null,b.layout?'Disponible':null],['Nombre',a.layout?.nombre,b.layout?.nombre],['Versión',a.layout?.version,b.layout?.version],['Estado',a.layout?.estado,b.layout?.estado],['Fecha',a.layout?.fecha,b.layout?.fecha]].map(([label,left,right])=>compareRow(label,left,right));
+  const warnings = [...a.warnings.map(message=>`Modelo A: ${message}`),...b.warnings.map(message=>`Modelo B: ${message}`)];
+
+  return `<div class="compare-header card"><div>${comparisonIdentity(a,'A')}</div><div class="versus">VS</div><div>${comparisonIdentity(b,'B')}</div></div>
+    ${warnings.map(message=>alert_html('warn',htmlEscape(message))).join('')}${renderComparability(a,b)}
+    ${compareTable('Diferencias principales', executive, standardColumns)}${renderPersonnelHighlights(personnelRows,totalA,totalB)}
+    ${compareTable('Dotación por sector', personnelTableRows, deltaColumns)}
+    ${compareTable('Palletización', palletFields, standardColumns)}${specSections}${compareTable('Tiempos', timeRows, timeColumns)}${compareTable('Layout', layoutRows, standardColumns)}`;
+}
+
+function applyComparisonFilter() {
+  const onlyDifferences = document.getElementById('compare-only-diffs').checked;
+  document.querySelectorAll('#compare-results [data-comparison-row]').forEach(row => row.classList.toggle('hidden', onlyDifferences && row.dataset.equal === 'true'));
+}
+
+/* ── Alert helper ─────────────────────── */
+const ALERT_ICONS = {
+  ok:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  err:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+};
+function alert_html(kind, msg) {
+  return `<div class="alert alert-${kind}" style="margin-bottom:12px">${ALERT_ICONS[kind] || ''}<span>${msg}</span></div>`;
+}
+
+/* ── Keyboard shortcuts ───────────────── */
+document.addEventListener('keydown', e => {
+  if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+  if (e.key.toLowerCase() === 'i') showPallet();
+  if (e.key.toLowerCase() === 'c') calcPallets();
+  if (e.key.toLowerCase() === 's') showSpecs();
+});
+
+
+
+/* ── Page: Tiempos por puesto ────────── */
+let chartTiempos = null;
+
+function parseTiemposInput() {
+  const raw = (document.getElementById('t-tiempos').value || '').trim();
+  if (!raw) return [];
+  return raw
+    .split(/[,;\n]+/)
+    .map(x => parseFloat(x.trim().replace(',', '.')))
+    .filter(x => !isNaN(x) && x >= 0);
+}
+
+function getTiemposForm() {
+  return {
+    ...getSel('t'),
+    titulo: (document.getElementById('t-titulo').value || 'Distribución de tiempos por puesto').trim(),
+    limite: parseFloat(document.getElementById('t-limite').value) || 18,
+    tiempos: parseTiemposInput(),
+  };
+}
+
+function renderTiemposMetrics(tiempos, limite) {
+  const el = document.getElementById('tiempos-metrics');
+  if (!tiempos.length) {
+    el.innerHTML = '';
+    document.getElementById('tiempos-table-card').classList.add('hidden');
+    return;
+  }
+  const max = Math.max(...tiempos);
+  const min = Math.min(...tiempos);
+  const promedio = tiempos.reduce((a, b) => a + b, 0) / tiempos.length;
+  const critico = tiempos.indexOf(max) + 1;
+  const excedidos = tiempos.filter(t => t > limite).length;
+  el.innerHTML = `
+    <div class="metric accent"><div class="metric-label">Puestos</div><div class="metric-value">${tiempos.length}</div><div class="metric-sub">cargados</div></div>
+    <div class="metric"><div class="metric-label">Promedio</div><div class="metric-value">${promedio.toFixed(1)}</div><div class="metric-sub">segundos</div></div>
+    <div class="metric"><div class="metric-label">Puesto crítico</div><div class="metric-value">${critico}</div><div class="metric-sub">${max.toFixed(1)} s</div></div>
+    <div class="metric"><div class="metric-label">Excedidos</div><div class="metric-value">${excedidos}</div><div class="metric-sub">límite ${limite} s · mín ${min.toFixed(1)} s</div></div>
+  `;
+  renderTiemposTable(tiempos, limite);
+}
+
+function renderTiemposTable(tiempos, limite) {
+  const card = document.getElementById('tiempos-table-card');
+  const body = document.getElementById('tiempos-table-body');
+  body.innerHTML = tiempos.map((time, index) => {
+    const percentage = limite > 0 ? (time / limite) * 100 : 0;
+    const state = percentage > 100 ? ['Sobre ciclo','badge-err','> 100%'] : percentage >= 90 ? ['Próximo al límite','badge-warn','90–100%'] : ['Dentro de ciclo','badge-green','< 90%'];
+    return `<tr><td class="fw-600">P${index + 1}</td><td class="mono">${time.toFixed(2)} s</td><td>${percentage.toFixed(1)}%</td><td><span class="badge ${state[1]}" title="${state[2]} del ciclo">${state[0]}</span></td></tr>`;
+  }).join('');
+  card.classList.remove('hidden');
+}
+
+function generarGraficoTiempos(data = null) {
+  const form = data || getTiemposForm();
+  const { cap, prov, mod, titulo, limite, tiempos } = form;
+  const alertEl = document.getElementById('tiempos-alert');
+
+  if (!tiempos.length) {
+    alertEl.innerHTML = alert_html('warn', 'Ingresá tiempos válidos separados por coma.');
+    renderTiemposMetrics([], limite);
+    return;
+  }
+
+  alertEl.innerHTML = '';
+  renderTiemposMetrics(tiempos, limite);
+
+  const puestos = tiempos.map((_, i) => `Puesto ${i + 1}`);
+  const base = tiempos.map(t => Math.min(t, limite));
+  const exceso = tiempos.map(t => Math.max(0, t - limite));
+  const ctx = document.getElementById('grafico-tiempos').getContext('2d');
+
+  if (chartTiempos) chartTiempos.destroy();
+
+  chartTiempos = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: puestos,
+      datasets: [
+        { label: `Hasta ${limite}s`, data: base, backgroundColor: '#2563EB', stack: 'tiempos' },
+        { label: 'Exceso', data: exceso, backgroundColor: '#DC2626', stack: 'tiempos' },
+      ]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        x: { stacked: true },
+        y: {
+          stacked: true,
+          beginAtZero: true,
+          ticks: { stepSize: 1 },
+          title: { display: true, text: 'Tiempo (segundos)' }
+        }
+      },
+      plugins: {
+        title: { display: true, text: `${titulo}${cap && prov && mod ? ' · ' + cap.toUpperCase() + ' / ' + prov.toUpperCase() + ' / ' + mod.toUpperCase() : ''}` },
+        legend: { display: true },
+        tooltip: {
+          callbacks: {
+            afterBody: (items) => {
+              const i = items[0].dataIndex;
+              return `Total: ${tiempos[i]} s`;
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+async function loadTiempos() {
+  const { cap, prov, mod } = getSel('t');
+  const alertEl = document.getElementById('tiempos-alert');
+  if (!cap || !prov || !mod) { alertEl.innerHTML = alert_html('warn', 'Seleccioná capacidad, proveedor y modelo.'); return; }
+  try {
+    const d = await api(`/tiempos?capacidad=${encodeURIComponent(cap)}&proveedor=${encodeURIComponent(prov)}&modelo=${encodeURIComponent(mod)}`);
+    document.getElementById('t-titulo').value = d.titulo || 'Distribución de tiempos por puesto';
+    document.getElementById('t-limite').value = d.limite || 18;
+    document.getElementById('t-tiempos').value = (d.tiempos || []).join(', ');
+    generarGraficoTiempos({ cap, prov, mod, titulo: d.titulo, limite: d.limite, tiempos: d.tiempos || [] });
+    alertEl.innerHTML = alert_html('ok', 'Tiempos cargados correctamente.');
+  } catch(e) {
+    alertEl.innerHTML = e.status === 404
+      ? alert_html('info', 'No hay tiempos guardados para este modelo.')
+      : alert_html('err', e.message);
+    renderTiemposMetrics([], parseFloat(document.getElementById('t-limite').value) || 18);
+  }
+}
+
+async function saveTiempos() {
+  const form = getTiemposForm();
+  const alertEl = document.getElementById('tiempos-alert');
+  if (!form.cap || !form.prov || !form.mod) { alertEl.innerHTML = alert_html('warn', 'Seleccioná capacidad, proveedor y modelo.'); return; }
+  if (!form.tiempos.length) { alertEl.innerHTML = alert_html('warn', 'Ingresá al menos un tiempo válido.'); return; }
+  try {
+    await apiAdmin(`/tiempos?capacidad=${encodeURIComponent(form.cap)}&proveedor=${encodeURIComponent(form.prov)}&modelo=${encodeURIComponent(form.mod)}`, 'PUT', { titulo: form.titulo, limite: form.limite, tiempos: form.tiempos });
+    generarGraficoTiempos(form);
+    alertEl.innerHTML = alert_html('ok', 'Tiempos guardados correctamente.');
+  } catch(e) { alertEl.innerHTML = alert_html('err', e.message); }
+}
+
+async function deleteTiempos() {
+  const { cap, prov, mod } = getSel('t');
+  const alertEl = document.getElementById('tiempos-alert');
+  if (!cap || !prov || !mod) { alertEl.innerHTML = alert_html('warn', 'Seleccioná capacidad, proveedor y modelo.'); return; }
+  try {
+    await apiAdmin(`/tiempos?capacidad=${encodeURIComponent(cap)}&proveedor=${encodeURIComponent(prov)}&modelo=${encodeURIComponent(mod)}`, 'DELETE');
+    document.getElementById('t-tiempos').value = '';
+    renderTiemposMetrics([], parseFloat(document.getElementById('t-limite').value) || 18);
+    if (chartTiempos) { chartTiempos.destroy(); chartTiempos = null; }
+    alertEl.innerHTML = alert_html('ok', 'Tiempos eliminados para este modelo.');
+  } catch(e) { alertEl.innerHTML = alert_html('err', e.message); }
+}
+
+async function reloadTiempos() {
+  const alertEl = document.getElementById('tiempos-alert');
+  try {
+    const d = await apiAdmin('/reload-tiempos', 'POST');
+    alertEl.innerHTML = alert_html('ok', `Tiempos recargados. Registros: ${d.rows}`);
+  } catch(e) { alertEl.innerHTML = alert_html('err', e.message); }
+}
+
+/* ── Gestor de Instrucciones de Trabajo ── */
+const WI_ACTIONS = ['Tomar','Posicionar','Colocar','Fijar','Atornillar','Sujetar','Conectar','Rutear','Verificar','Asegurar','Insertar','Ajustar','Presionar','Retirar'];
+const WI_EPP = ['Pulsera','Talonera','Cofia','Guantes','Zapatos de Seguridad','Protección Auditiva','Anteojos de Seguridad','Máscara de seguridad'];
+let WI_LIBRARY = [], WI_CURRENT = null, WI_EDITING = false, WI_ACTIVE_TEXTAREA = null, WI_PENDING_IMAGES = new Map();
+
+function modelLabel(item) { return `${item.capacidad.toUpperCase()} · ${item.proveedor.toUpperCase()} · ${item.modelo.toUpperCase()}`; }
+async function openWorkInstructions(btn) { switchPage('instructions', btn); await loadInstructionLibrary(); }
+async function loadInstructionLibrary() {
+  try {
+    WI_LIBRARY = await api('/instrucciones');
+    const modelOptions = '<option value="">Todos</option>' + MASTER_MODELS.map(m => `<option value="${m.model_id}">${htmlEscape(modelLabel(m))}</option>`).join('');
+    document.getElementById('wi-model-filter').innerHTML = modelOptions;
+    document.getElementById('wi-model').innerHTML = MASTER_MODELS.map(m => `<option value="${m.model_id}">${htmlEscape(modelLabel(m))}</option>`).join('');
+    document.getElementById('wi-cap-filter').innerHTML = '<option value="">Todas</option>' + [...new Set(MASTER_MODELS.map(m=>m.capacidad))].map(x=>`<option>${htmlEscape(x)}</option>`).join('');
+    document.getElementById('wi-provider-filter').innerHTML = '<option value="">Todos</option>' + [...new Set(MASTER_MODELS.map(m=>m.proveedor))].map(x=>`<option>${htmlEscape(x)}</option>`).join('');
+    renderInstructionLibrary();
+  } catch(e) { document.getElementById('wi-message').innerHTML = alert_html('err', htmlEscape(e.message)); }
+}
+function renderInstructionLibrary() {
+  const q=(document.getElementById('wi-search').value||'').toLowerCase(), mid=document.getElementById('wi-model-filter').value;
+  const process=(document.getElementById('wi-process-filter').value||'').toLowerCase(), cap=document.getElementById('wi-cap-filter').value, prov=document.getElementById('wi-provider-filter').value, status=document.getElementById('wi-status-filter').value;
+  const rows=WI_LIBRARY.filter(x=>{const m=MASTER_MODELS.find(v=>v.model_id===x.model_id)||{};return (!q||`${x.document_code} ${x.title}`.toLowerCase().includes(q))&&(!mid||x.model_id===mid)&&(!process||x.process.toLowerCase().includes(process))&&(!cap||m.capacidad===cap)&&(!prov||m.proveedor===prov)&&(!status||x.status===status)});
+  document.getElementById('wi-library-body').innerHTML = rows.map(x=>{const m=MASTER_MODELS.find(v=>v.model_id===x.model_id);return `<tr class="history-row" onclick="openInstruction('${x.instruction_id}')"><td><code>${htmlEscape(x.document_code)}</code></td><td>${htmlEscape(m?modelLabel(m):x.model_id)}</td><td>${htmlEscape(x.process)}</td><td>${htmlEscape(x.current_revision||'—')}</td><td><span class="badge">${htmlEscape(x.status)}</span></td><td>${htmlEscape(x.updated_at)}</td></tr>`}).join('') || '<tr><td colspan="6">No hay instrucciones registradas.</td></tr>';
+}
+function showInstructionLibrary(){document.getElementById('wi-library').classList.remove('hidden');document.getElementById('wi-editor').classList.add('hidden');loadInstructionLibrary()}
+function blankStep(){return {instruction:'',observation:'',warning:''}}
+function setInitialWorkStepCount(value){if(!WI_CURRENT)renderWorkSteps(Array.from({length:Number(value)||1},blankStep))}
+function newWorkInstruction(){
+  WI_CURRENT=null;WI_EDITING=true;WI_PENDING_IMAGES.clear();document.getElementById('wi-library').classList.add('hidden');document.getElementById('wi-editor').classList.remove('hidden');document.getElementById('wi-editor-title').textContent='Nueva IT';
+  ['code','area','process','title','prepared','reviewed','approved','distribution'].forEach(x=>document.getElementById('wi-'+x).value='');
+  document.getElementById('wi-date').value=new Date().toISOString().slice(0,10);document.getElementById('wi-revision-code').value='R0';if(activeModel)document.getElementById('wi-model').value=activeModel.model_id;
+  const count=Number(document.getElementById('wi-initial-count').value||1);renderWorkSteps(Array.from({length:count},blankStep));renderWorkMaterials([]);renderWorkTools([]);renderWorkEpp([]);renderRevisionHistory([]);setInstructionMode(true);renderWorkPreview();
+}
+async function openInstruction(id){try{WI_CURRENT=await api(`/instrucciones/${id}`);WI_EDITING=false;WI_PENDING_IMAGES.clear();document.getElementById('wi-library').classList.add('hidden');document.getElementById('wi-editor').classList.remove('hidden');loadInstructionIntoEditor(WI_CURRENT);setInstructionMode(false)}catch(e){document.getElementById('wi-message').innerHTML=alert_html('err',htmlEscape(e.message))}}
+function loadInstructionIntoEditor(item){const r=item.current_revision;document.getElementById('wi-editor-title').textContent=`${item.document_code} · ${item.instruction_id}`;document.getElementById('wi-model').value=item.model_id;document.getElementById('wi-code').value=item.document_code;document.getElementById('wi-date').value=r.document_date;document.getElementById('wi-area').value=r.area;document.getElementById('wi-process').value=r.process;document.getElementById('wi-title').value=r.title;document.getElementById('wi-prepared').value=r.prepared_by;document.getElementById('wi-reviewed').value=r.reviewed_by;document.getElementById('wi-approved').value=r.approved_by||'';document.getElementById('wi-distribution').value=r.distribution||'';document.getElementById('wi-revision-code').value=r.revision_code;renderWorkSteps(r.steps);renderWorkMaterials(r.materials);renderWorkTools(r.tools);renderWorkEpp(r.epp);renderRevisionHistory(item.revisions);renderWorkPreview()}
+function setInstructionMode(editing){WI_EDITING=editing;document.getElementById('wi-mode').textContent=editing?'MODO EDICIÓN':'MODO CONSULTA';document.getElementById('wi-save-btn').classList.toggle('hidden',!editing);document.getElementById('wi-edit-btn').classList.toggle('hidden',editing||!getAdminKey());const consultationActions=['wi-edit-btn','wi-new-revision','wi-new-revision-btn','wi-activate-revision-btn'];document.querySelectorAll('#wi-editor input,#wi-editor select,#wi-editor textarea,#wi-editor button').forEach(el=>{if(!consultationActions.includes(el.id)&&!el.textContent.includes('Cerrar')&&!el.textContent.includes('Vista previa')&&!el.textContent.includes('Exportar'))el.disabled=!editing});consultationActions.slice(1).forEach(id=>document.getElementById(id).disabled=!editing&&!getAdminKey())}
+function enableInstructionEdit(){if(!getAdminKey())return;const r=WI_CURRENT.current_revision;if(r.status!=='draft'){document.getElementById('wi-message').innerHTML=alert_html('warn','Solo las revisiones draft pueden editarse. Cree una nueva revisión.');return}setInstructionMode(true)}
+function renderWorkSteps(steps){document.getElementById('wi-step-list').innerHTML=(steps||[]).map((s,i)=>`<div class="wi-step" data-index="${i}"><div class="flex justify-between"><b>PROCEDIMIENTO ${i+1}</b><div class="flex gap-8"><button class="btn btn-sm" onclick="duplicateWorkStep(${i})">Duplicar procedimiento</button><button class="btn btn-sm" onclick="moveWorkStep(${i},-1)">↑</button><button class="btn btn-sm" onclick="moveWorkStep(${i},1)">↓</button><button class="btn btn-sm btn-danger" onclick="removeWorkStep(${i})">Eliminar</button></div></div><div class="field mt-8"><label>Texto / instrucción</label><textarea class="wi-step-text" onfocus="WI_ACTIVE_TEXTAREA=this">${htmlEscape(s.instruction||'')}</textarea></div><div class="grid-2 gap-8"><div class="field"><label>Observación</label><textarea class="wi-step-observation">${htmlEscape(s.observation||'')}</textarea></div><div class="field"><label>Advertencia</label><textarea class="wi-step-warning">${htmlEscape(s.warning||'')}</textarea></div></div><div class="field"><label>Imagen opcional (JPG, PNG o WEBP; máx. 10 MB)</label><input type="file" accept="image/jpeg,image/png,image/webp" onchange="queueWorkImage(${i+1},this.files[0])">${s.image?`<span class="text-hint">Imagen guardada: ${htmlEscape(s.image.relative_path)}</span>`:''}</div></div>`).join('')}
+function collectWorkSteps(){return [...document.querySelectorAll('.wi-step')].map(x=>({instruction:x.querySelector('.wi-step-text').value,observation:x.querySelector('.wi-step-observation').value||null,warning:x.querySelector('.wi-step-warning').value||null}))}
+function rerenderSteps(transform){const steps=collectWorkSteps();transform(steps);renderWorkSteps(steps)}
+function addWorkStep(){rerenderSteps(x=>x.push(blankStep()))} function duplicateWorkStep(i){rerenderSteps(x=>x.splice(i+1,0,{...x[i]}))} function removeWorkStep(i){rerenderSteps(x=>{if(x.length>1)x.splice(i,1)})} function moveWorkStep(i,d){rerenderSteps(x=>{const j=i+d;if(j>=0&&j<x.length)[x[i],x[j]]=[x[j],x[i]]})}
+function insertAtActive(text){const el=WI_ACTIVE_TEXTAREA;if(!el)return;const start=el.selectionStart??el.value.length,end=el.selectionEnd??start,prefix=start&&el.value[start-1]&&!/\s/.test(el.value[start-1])?' ':'';el.setRangeText(prefix+text,start,end,'end');el.focus()}
+function insertQuickAction(action){insertAtActive(action+' ')} function insertPhraseTemplate(text){if(text)insertAtActive(text)}
+function queueWorkImage(position,file){if(file)WI_PENDING_IMAGES.set(position,file)}
+function renderWorkMaterials(items){document.getElementById('wi-material-list').innerHTML=(items||[]).map((x,i)=>`<div class="wi-table-row wi-material"><input placeholder="Referencia" value="${htmlEscape(x.reference||'')}"><input placeholder="Descripción" value="${htmlEscape(x.description||'')}"><input placeholder="Código" value="${htmlEscape(x.code||'')}"><input placeholder="Cantidad" value="${htmlEscape(x.quantity||'')}"><input placeholder="Observaciones" value="${htmlEscape(x.notes||'')}"><button class="btn btn-sm" onclick="this.parentElement.remove()">×</button></div>`).join('')} function addWorkMaterial(){document.getElementById('wi-material-list').insertAdjacentHTML('beforeend','<div class="wi-table-row wi-material"><input placeholder="Referencia"><input placeholder="Descripción"><input placeholder="Código"><input placeholder="Cantidad"><input placeholder="Observaciones"><button class="btn btn-sm" onclick="this.parentElement.remove()">×</button></div>')}
+function collectMaterials(){return [...document.querySelectorAll('.wi-material')].map(r=>{const x=r.querySelectorAll('input');return{reference:x[0].value||null,description:x[1].value,code:x[2].value||null,quantity:x[3].value,notes:x[4].value||null}}).filter(x=>x.description&&x.quantity)}
+function renderWorkTools(items){document.getElementById('wi-tool-list').innerHTML=(items||[]).map(x=>`<div class="wi-table-row wi-tool"><input placeholder="Descripción" value="${htmlEscape(x.description||'')}"><input placeholder="Especificación" value="${htmlEscape(x.specification||'')}"><input placeholder="Cantidad" value="${htmlEscape(x.quantity||'')}"><button class="btn btn-sm" onclick="this.parentElement.remove()">×</button></div>`).join('')} function addWorkTool(){document.getElementById('wi-tool-list').insertAdjacentHTML('beforeend','<div class="wi-table-row wi-tool"><input placeholder="Descripción"><input placeholder="Especificación"><input placeholder="Cantidad"><button class="btn btn-sm" onclick="this.parentElement.remove()">×</button></div>')}
+function collectTools(){return [...document.querySelectorAll('.wi-tool')].map(r=>{const x=r.querySelectorAll('input');return{description:x[0].value,specification:x[1].value||null,quantity:x[2].value}}).filter(x=>x.description&&x.quantity)}
+function renderWorkEpp(items){const selected=new Set((items||[]).filter(x=>x.selected).map(x=>x.name));document.getElementById('wi-epp-list').innerHTML=WI_EPP.map(x=>`<label><input type="checkbox" value="${htmlEscape(x)}" ${selected.has(x)?'checked':''}> ${htmlEscape(x)}</label>`).join('')}
+function collectEpp(){return [...document.querySelectorAll('#wi-epp-list input')].map(x=>({name:x.value,selected:x.checked}))}
+function workPayload(){return{document_code:document.getElementById('wi-code').value,revision_code:document.getElementById('wi-revision-code').value,status:'draft',area:document.getElementById('wi-area').value,process:document.getElementById('wi-process').value,title:document.getElementById('wi-title').value,prepared_by:document.getElementById('wi-prepared').value,reviewed_by:document.getElementById('wi-reviewed').value,approved_by:document.getElementById('wi-approved').value||null,document_date:document.getElementById('wi-date').value,distribution:document.getElementById('wi-distribution').value||null,steps:collectWorkSteps(),materials:collectMaterials(),tools:collectTools(),epp:collectEpp()}}
+async function fileBase64(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file)})}
+async function saveWorkInstruction(){try{const p=workPayload();if(!WI_CURRENT){WI_CURRENT=await apiAdmin(`/modelos/${encodeURIComponent(document.getElementById('wi-model').value)}/instrucciones`,'POST',p)}else{await apiAdmin(`/instrucciones/${WI_CURRENT.instruction_id}`,'PATCH',{document_code:p.document_code});WI_CURRENT=await apiAdmin(`/instrucciones/${WI_CURRENT.instruction_id}/revisiones/${encodeURIComponent(p.revision_code)}`,'PATCH',(({document_code,revision_code,status,...rest})=>rest)(p))}for(const [position,file] of WI_PENDING_IMAGES)await apiAdmin(`/instrucciones/${WI_CURRENT.instruction_id}/revisiones/${encodeURIComponent(p.revision_code)}/procedimientos/${position}/imagen`,'POST',{mime_type:file.type,data_base64:await fileBase64(file)});WI_CURRENT=await api(`/instrucciones/${WI_CURRENT.instruction_id}`);WI_PENDING_IMAGES.clear();loadInstructionIntoEditor(WI_CURRENT);setInstructionMode(false);document.getElementById('wi-message').innerHTML=alert_html('ok','Instrucción guardada correctamente.')}catch(e){document.getElementById('wi-message').innerHTML=alert_html('err',htmlEscape(e.message))}}
+function renderRevisionHistory(revisions){document.getElementById('wi-revision-history').innerHTML=(revisions||[]).map(r=>`<span class="badge mr-8">${htmlEscape(r.revision_code)} · ${htmlEscape(r.status)}</span>`).join('')||'<span class="text-muted">Se creará al guardar.</span>'}
+async function createWorkRevision(){if(!WI_CURRENT)return;try{const code=document.getElementById('wi-new-revision').value;WI_CURRENT=await apiAdmin(`/instrucciones/${WI_CURRENT.instruction_id}/revisiones`,'POST',{revision_code:code});WI_CURRENT.current_revision=WI_CURRENT.revisions.find(x=>x.revision_code===code);loadInstructionIntoEditor(WI_CURRENT);setInstructionMode(true)}catch(e){document.getElementById('wi-message').innerHTML=alert_html('err',htmlEscape(e.message))}}
+async function activateWorkRevision(){if(!WI_CURRENT)return;try{WI_CURRENT=await apiAdmin(`/instrucciones/${WI_CURRENT.instruction_id}/revisiones/${encodeURIComponent(document.getElementById('wi-revision-code').value)}/activar`,'POST');loadInstructionIntoEditor(WI_CURRENT);setInstructionMode(false)}catch(e){document.getElementById('wi-message').innerHTML=alert_html('err',htmlEscape(e.message))}}
+function renderWorkPreview(){const p=workPayload(),model=MASTER_MODELS.find(x=>x.model_id===document.getElementById('wi-model').value);document.getElementById('wi-preview-content').innerHTML=`<article class="wi-preview"><h2>${htmlEscape(p.document_code||'Nueva IT')} · ${htmlEscape(p.title||'Sin título')}</h2><p><b>Modelo:</b> ${htmlEscape(model?modelLabel(model):'—')} · <b>Proceso:</b> ${htmlEscape(p.process||'—')} · <b>Revisión:</b> ${htmlEscape(p.revision_code)}</p><h3>Procedimientos</h3>${p.steps.map((x,i)=>`<section><b>${i+1}.</b> ${htmlEscape(x.instruction)}${x.observation?`<p>Observación: ${htmlEscape(x.observation)}</p>`:''}${x.warning?`<p class="text-danger">Advertencia: ${htmlEscape(x.warning)}</p>`:''}</section>`).join('')}<h3>Materiales</h3><ul>${p.materials.map(x=>`<li>${htmlEscape(x.description)} — ${htmlEscape(x.quantity)}</li>`).join('')}</ul><h3>Herramientas</h3><ul>${p.tools.map(x=>`<li>${htmlEscape(x.description)} — ${htmlEscape(x.quantity)}</li>`).join('')}</ul><h3>EPP</h3><p>${p.epp.filter(x=>x.selected).map(x=>htmlEscape(x.name)).join(', ')||'Sin selección'}</p></article>`}
+async function exportWorkInstruction(){
+  if(!WI_CURRENT)return;
+  const instructionId=WI_CURRENT.instruction_id;
+  const browserDependencies=WorkInstructionDownload.getBrowserDependencies(window);
+  await WorkInstructionDownload.exportXlsxFromUi({
+    fetchImpl:browserDependencies.fetchImpl,
+    url:base()+`/instrucciones/${encodeURIComponent(instructionId)}/exportar`,
+    fallbackFilename:`${instructionId}.xlsx`,
+    button:document.getElementById('wi-export-btn'),
+    environment:browserDependencies.environment,
+    renderMessage:(kind,message)=>{document.getElementById('wi-message').innerHTML=alert_html(kind,htmlEscape(message))},
+  });
+}
+document.getElementById('wi-action-chips').innerHTML=WI_ACTIONS.map(x=>`<button class="chip" onclick="insertQuickAction('${x}')">${x}</button>`).join('');
+
+/* ── Init ─────────────────────────────── */
+loadCatalogo();
+loadLineas();
+</script>
+</body>
+</html>
